@@ -91,6 +91,20 @@ Passport (Latin): surname ${i.surname_latin ?? ""}, given names ${i.given_latin 
   };
 }
 
+const TASKS: CopilotTask[] = ["transliterate_name", "decode_phrase", "gap_advice", "local_tip"];
+
+/** Returns an error message when the request can't be answered, else null. */
+export function validateCopilotRequest(req: Partial<CopilotRequest> | null | undefined): string | null {
+  if (!req || !TASKS.includes(req.task as CopilotTask)) return `task must be one of: ${TASKS.join(", ")}`;
+  if (req.task === "transliterate_name") {
+    const i = req.input ?? {};
+    if (!i.checked && !i.surname_latin && !i.given_latin && !i.arabic) {
+      return "transliterate_name needs input { arabic, surname_latin, given_latin, checked }";
+    }
+  }
+  return null;
+}
+
 export async function runCopilot(req: CopilotRequest): Promise<CopilotResponse> {
   const t0 = Date.now();
   const { messages, json, savedKey } = buildMessages(req);

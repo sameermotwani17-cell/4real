@@ -120,3 +120,17 @@ describe("translation", () => {
     expect(formatJapaneseAddress({ building: "201", chome: "1丁目", city: "別府市", prefecture: "大分県" })).toBe("大分県別府市1丁目201");
   });
 });
+
+describe("copilot request check", () => {
+  it("rejects an unknown or missing task", async () => {
+    const { validateCopilotRequest } = await import("@/lib/copilot");
+    expect(validateCopilotRequest({})).toMatch(/task must be one of/);
+    expect(validateCopilotRequest({ task: "hack" as never })).toMatch(/task must be one of/);
+    expect(validateCopilotRequest({ task: "local_tip" })).toBeNull();
+  });
+  it("rejects a name request with no input", async () => {
+    const { validateCopilotRequest } = await import("@/lib/copilot");
+    expect(validateCopilotRequest({ task: "transliterate_name" })).toMatch(/needs input/);
+    expect(validateCopilotRequest({ task: "transliterate_name", input: { checked: PERSONA.nameKatakanaChecked } })).toBeNull();
+  });
+});
