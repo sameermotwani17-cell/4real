@@ -17,35 +17,35 @@
 Screenshots for each step are in `screens/`, named `demo-…`.
 
 ### Scene 1 · TAP: arriving (≈ 15 s)
-1. Open `/demo`. → `demo-1a-start.png`
-2. Click **Snap chip**. Her signed records load from the (simulated) chip. → `demo-1b-chip-snapped.png`
-3. Click **Ask 4real**. It checks what's missing: register at City Hall first, with the Japanese sentence to say. → `demo-1c-whats-missing.png`
-4. Click **Go to City Hall: file 転入届** (the moving-in notice). She receives a signed Japanese address record. → `demo-1d-city-hall.png`
+1. Open `/demo`. → `demo-1a-start.jpg`
+2. Click **Snap chip**. Her signed records load from the (simulated) chip. → `demo-1b-chip-snapped.jpg`
+3. Click **Ask 4real**. It checks what's missing: register at City Hall first, with the Japanese sentence to say. → `demo-1c-whats-missing.jpg`
+4. Click **Go to City Hall: file 転入届** (the moving-in notice). She receives a signed Japanese address record. → `demo-1d-city-hall.jpg`
 
 *Say:* "Day one, she knows the right order. No wasted trips."
 
 ### Scene 2 · TRANSLATE: the bank (≈ 35 s, the main moment)
-5. Click **Next: open a bank account**, then **Start check**. Kitahama Bank (demo) asks for 9 fields. Her phone lists exactly what's asked and where each answer comes from. → `demo-2a-bank-asks.png`
-6. Click **Review translation**. → `demo-2b-review-translation.png`
+5. Click **Next: open a bank account**, then **Start check**. Kitahama Bank (demo) asks for 9 fields. Her phone lists exactly what's asked and where each answer comes from. → `demo-2a-bank-asks.jpg`
+6. Click **Review translation**. → `demo-2b-review-translation.jpg`
    - Arabic name → katakana アルハルビー ヌーラ (made by the AI, confirmed by her)
    - Hijri 1424-05-12 → 平成15年7月12日 (Japanese era)
    - Address in Japanese order
    - Funds: "≥ ¥500,000", balance not shared
-7. Click **Confirm and share**. The bank sees **"Verified · account can be opened"**. Each field shows **Signed**, **AI · you confirmed** (the katakana) or **Self-declared** (the phone number, which nobody signed). → `demo-2c-verified.png`, `demo-2c-verified-fields.png`
-8. Click **Try a forged card**. It changes one word on her residence card (Student → Engineer, to get full work rights) and sends it again: **Rejected**, "Field status_of_residence doesn't match what the issuer signed". → `demo-2d-forged-rejected.png`
+7. Click **Confirm and share**. The bank sees **"Verified · account can be opened"**. Each field shows **Signed**, **AI · you confirmed** (the katakana) or **Self-declared** (the phone number, which nobody signed). → `demo-2c-verified.jpg`, `demo-2c-verified-fields.jpg`
+8. Click **Try a forged card**. It changes one word on her residence card (Student → Engineer, to get full work rights) and sends it again: **Rejected**, "Field status_of_residence doesn't match what the issuer signed". → `demo-2d-forged-rejected.jpg`
 
 *Say:* "Same records, Japanese format, checked in seconds. Zero bytes to the cloud. And you can't fake it."
 
 ### Scene 3 · BELONG: finding a home (≈ 20 s)
-9. Click **Next: find a home**. The landlord, Beppu Sakura Realty (demo), says 「ちょっと難しいですね…」. → `demo-3a-landlord.png`
-10. Click **What does this mean?** → "A polite no; they're worried about a guarantor or rent history. Share your rent record and ask 何が必要ですか？ ('What would you need?')". → `demo-3b-polite-no-decoded.png`
-11. Click **Share my rent history (24/24)**. → **"Verified · 審査OK · no local guarantor needed"**. → `demo-3c-rent-verified.png`
+9. Click **Next: find a home**. The landlord, Beppu Sakura Realty (demo), says 「ちょっと難しいですね…」. → `demo-3a-landlord.jpg`
+10. Click **What does this mean?** → "A polite no; they're worried about a guarantor or rent history. Share your rent record and ask 何が必要ですか？ ('What would you need?')". → `demo-3b-polite-no-decoded.jpg`
+11. Click **Share my rent history (24/24)**. → **"Verified · 審査OK · no local guarantor needed"**. → `demo-3c-rent-verified.jpg`
 12. Optional: the coworker's 「今度ランチでも行きましょう」 ("let's do lunch sometime") → What does this mean? → usually a polite pleasantry, not a fixed plan.
 
 *Say:* "It decodes the unwritten rules, not just the words."
 
 ### End · Recap (≈ 5 s)
-13. Click **Recap**: 0 bytes sent to the cloud, only the requested bytes shared, 0 passport scans stored by the bank, 1 chip. → `demo-4-end-card.png`
+13. Click **Recap**: 0 bytes sent to the cloud, only the requested bytes shared, 0 passport scans stored by the bank, 1 chip. → `demo-4-end-card.jpg`
 
 ## 75-second demo video
 Record at **1920×1080** (or 1366×768), browser zoom 100%, in a clean browser window with no bookmarks bar. Record with OBS, Xbox Game Bar (Win+G) or Loom. Embed it in the slides.

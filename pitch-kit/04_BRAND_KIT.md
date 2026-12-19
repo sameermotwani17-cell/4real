@@ -40,7 +40,7 @@ The signature colour is **seal vermilion**, the red of a hanko ink seal and a pa
 |---|---|---|
 | Verified (signed by an issuer) | `#12604C` / `#DFF2E8` | ✓ Signed |
 | AI-made, confirmed by the user | `#364DA0` / `#E9EDFF` | ✓ AI · you confirmed |
-| Self-declared (typed, not signed) | purple tint (see `screens/demo-2c-verified-fields.png`) | ✎ Self-declared |
+| Self-declared (typed, not signed) | purple tint (see `screens/demo-2c-verified-fields.jpg`) | ✎ Self-declared |
 | Missing | `#795006` / `#FFF0D3` | ◇ Missing → how to get it |
 | Rejected | `#A42436` / `#FBE7EA` | × Rejected + the field that failed |
 

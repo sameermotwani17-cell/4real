@@ -29,16 +29,16 @@ Play the video (script in `03_DEMO_GUIDE.md`). Talk over it lightly, or let its 
 | # | Title / main line | Visual (from this kit) | Notes |
 |---|---|---|---|
 | 1 | **4real**: Trust that moves with you. | `brand/4real.png` big on paper; `brand/4r.png` | Team names, Theme C |
-| 2 | Meet Noura | `screens/page-02-passport.png` cropped to her records | One fictional person = the whole story |
+| 2 | Meet Noura | `screens/page-02-passport.jpg` cropped to her records | One fictional person = the whole story |
 | 3 | The trust reset | Three icons: script (ノ), calendar, guarantor. The phrase 「ちょっと難しいですね」 | Problem: format, proof, meaning |
 | 4 | Her trust isn't missing. It's untranslated. | One sentence on paper, the word "untranslated" in vermilion | The insight slide. Keep it nearly empty |
-| 5 | How 4real works | Chip → phone AI → bank. Use `chip/chip-on-phone.png` | 3 parts: chip, private AI, portal/API |
-| 6 | The chip | `chip/chip-exploded.png` + 4 specs: card-size, no battery, NFC + FeliCa, secure element | Say clearly: concept design, simulated in the demo |
+| 5 | How 4real works | Chip → phone AI → bank. Use `chip/chip-on-phone.jpg` | 3 parts: chip, private AI, portal/API |
+| 6 | The chip | `chip/chip-exploded.jpg` + 4 specs: card-size, no battery, NFC + FeliCa, secure element | Say clearly: concept design, simulated in the demo |
 | 7 | Demo | Embedded 75 s video | TAP → TRANSLATE → BELONG |
-| 8 | Verified, private, honest | `screens/demo-2c-verified-fields.png` + `screens/demo-2d-forged-rejected.png` | Signed / AI · you confirmed / Self-declared labels |
+| 8 | Verified, private, honest | `screens/demo-2c-verified-fields.jpg` + `screens/demo-2d-forged-rejected.jpg` | Signed / AI · you confirmed / Self-declared labels |
 | 9 | Japan first, then everywhere | Simple map-free roadmap: students → workers → new countries; pricing line | Impact + business model |
-| 10 | Trust that moves with you. | `screens/demo-4-end-card.png` counters: 0 bytes to cloud, 0 passport scans stored | Close + thank you |
-| 11 (backup) | Under the hood | `screens/page-05-developers.png`; architecture diagram from `06_TECHNICAL.md` | For Q&A only |
+| 10 | Trust that moves with you. | `screens/demo-4-end-card.jpg` counters: 0 bytes to cloud, 0 passport scans stored | Close + thank you |
+| 11 (backup) | Under the hood | `screens/page-05-developers.jpg`; architecture diagram from `06_TECHNICAL.md` | For Q&A only |
 | 12 (backup) | What's real vs simulated | Table from `05_QA.md` | For Q&A only |
 
 ## Delivery tips
