@@ -1,0 +1,80 @@
+{
+  "id": "rulepack-jp-oita-beppu",
+  "title": "Beppu City Rule Pack",
+  "version": "2026.12",
+  "size_note": "Demo pack. Real packs are signed and under 20 MB per city.",
+  "entries": [
+    {
+      "id": "first-steps-order",
+      "tags": ["gap", "bank", "city-hall", "arrive"],
+      "title": "The order of first steps in Japan",
+      "text": "Newcomers usually go: residence card at the airport → city hall moving-in notice (転入届) within 14 days → My Number and health insurance → bank account → phone contract → housing. Banks usually want a registered Japanese address, so city hall comes first."
+    },
+    {
+      "id": "city-hall-moving-in",
+      "tags": ["gap", "city-hall", "arrive"],
+      "title": "City hall moving-in notice (転入届)",
+      "text": "Within 14 days of moving in, file the moving-in notice at Beppu City Hall. Bring your residence card and passport. Your address is then written on the back of the residence card and you are registered for My Number and National Health Insurance.",
+      "say_ja": "転入届を出したいです。",
+      "say_romaji": "Tennyū-todoke o dashitai desu."
+    },
+    {
+      "id": "bank-requirements",
+      "tags": ["gap", "bank"],
+      "title": "Opening a bank account as a foreign resident",
+      "text": "Banks commonly ask for: residence card, a registered Japanese address, My Number, a Japanese phone number and often your passport. The name on forms must also be in full-width katakana (フリガナ). Many major banks are reported to be stricter for people in Japan under 6 months; Japan Post Bank is reported not to require 6 months, so newcomers often start there. Rules differ by bank: check with the branch."
+    },
+    {
+      "id": "bank-katakana",
+      "tags": ["bank", "name"],
+      "title": "Katakana name on bank forms",
+      "text": "Bank forms ask for your name in full-width katakana after the Latin name, family name first. Online forms try to convert it automatically; when that fails you must type it yourself, which many newcomers can't do. 4real proposes the katakana and you confirm it."
+    },
+    {
+      "id": "bank-hanko",
+      "tags": ["bank"],
+      "title": "Hanko (personal seal)",
+      "text": "Some account types need a registered hanko (seal); some app-based or no-passbook accounts don't. A cheap name seal can be made at a stationery or hanko shop."
+    },
+    {
+      "id": "trash-burnable",
+      "tags": ["local", "arrive", "trash"],
+      "title": "Trash day (demo schedule for Kitahama)",
+      "text": "Burnable trash: Tuesday and Friday mornings by 8:30, in the city's designated bag. Plastics and cans have separate days. Put trash out on the day, not the night before. (Demo schedule – check your district's calendar.)"
+    },
+    {
+      "id": "otoshi",
+      "tags": ["local", "restaurant"],
+      "title": "Otoshi (お通し) and no tipping",
+      "text": "At an izakaya, a small first dish (otoshi) arrives without ordering. It is a normal seating charge of a few hundred yen. Tipping is not done in Japan."
+    },
+    {
+      "id": "chotto-muzukashii",
+      "tags": ["individual", "housing", "phrase"],
+      "title": "ちょっと難しいですね (chotto muzukashii desu ne)",
+      "text": "Literally 'it's a bit difficult'. In practice it is a polite no. With housing it usually means the landlord is worried about something specific: no guarantor, no local income or no rent history in Japan. Offering verified proof can change the answer.",
+      "say_ja": "何が必要ですか？",
+      "say_romaji": "Nani ga hitsuyō desu ka?"
+    },
+    {
+      "id": "kento-shimasu",
+      "tags": ["individual", "phrase"],
+      "title": "検討します (kentō shimasu)",
+      "text": "Literally 'we will consider it'. In business it is often a soft no. Don't wait for an answer; ask what would help, or follow up politely once."
+    },
+    {
+      "id": "shako-jirei",
+      "tags": ["individual", "phrase"],
+      "title": "社交辞令 (shakō jirei): polite pleasantries",
+      "text": "Phrases like 今度ランチでも行きましょう ('let's grab lunch sometime') are usually social politeness, not a fixed plan. Reply warmly. If you really want to go, suggest a specific day later; if they give a date, it's real.",
+      "say_ja": "ぜひ！",
+      "say_romaji": "Zehi!"
+    },
+    {
+      "id": "guarantor",
+      "tags": ["housing"],
+      "title": "Guarantor (連帯保証人) and guarantor companies (保証会社)",
+      "text": "Landlords often want a joint guarantor living in Japan. Newcomers usually use a guarantor company instead. Verified rent history and funds proof help pass the screening."
+    }
+  ]
+}
