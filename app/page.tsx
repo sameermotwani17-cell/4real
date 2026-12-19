@@ -23,9 +23,9 @@ export default function Home() {
     <main className="page home">
       <section className="intro">
         <div>
-          <div className="eyebrow">Trust translation · Japan prototype</div>
+          <div className="eyebrow">The global citizen passport · Japan prototype</div>
           <h1>Your verified life, readable in any country<span>.</span></h1>
-          <p>Not identity checks: trust translation. You hold your whole verified life, and the country you’re in reads the one fact it asks for, in its own language, format and rules.</p>
+          <p>For everyone who moves. Your whole verified life stays with you, and the country you’re in reads the one fact it asks for, in its own language, format and rules.</p>
           <div className="row">
             <a className="action" href="/demo">Walk through Noura’s first week <span>→</span></a>
             <a className="secondary" href="/portal">For institutions →</a>
@@ -60,10 +60,10 @@ export default function Home() {
       <section className="hsection split" aria-labelledby="who">
         <div>
           <div className="eyebrow">Who it’s for</div>
-          <h2 id="who">Students use it free. <span className="seal">Institutions pay.</span></h2>
+          <h2 id="who">Everyone who moves uses it free. <span className="seal">Institutions pay.</span></h2>
         </div>
         <div className="who">
-          <article><small>User · free</small><h3>The person who moved</h3><p>International students first, then workers and anyone starting over in a new country.</p><a href="/passport">See Noura’s passport →</a></article>
+          <article><small>User · free</small><h3>Anyone who moves country</h3><p>Students, workers, families. We start with international students in Beppu.</p><a href="/passport">See Noura’s passport →</a></article>
           <article><small>Payer · first</small><h3>Universities</h3><p>They already run City Hall and bank sessions for new students. 4real makes them faster.</p><a href="/portal">Institution portal →</a></article>
           <article><small>Payer · next</small><h3>Banks, landlords, city halls</h3><p>A fee per check, for signed records they can read instead of paper they can’t.</p><a href="/developers">Verification API →</a></article>
         </div>
