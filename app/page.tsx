@@ -23,9 +23,9 @@ export default function Home() {
     <main className="page home">
       <section className="intro">
         <div>
-          <div className="eyebrow">Global citizen passport · Japan prototype</div>
+          <div className="eyebrow">Trust translation · Japan prototype</div>
           <h1>Your verified life, readable in any country<span>.</span></h1>
-          <p>A chip carries the records your home country signed. A private AI on your phone puts them in the new country’s language, format and rules.</p>
+          <p>Not identity checks: trust translation. You hold your whole verified life, and the country you’re in reads the one fact it asks for, in its own language, format and rules.</p>
           <div className="row">
             <a className="action" href="/demo">Walk through Noura’s first week <span>→</span></a>
             <a className="secondary" href="/portal">For institutions →</a>
