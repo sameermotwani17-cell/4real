@@ -162,3 +162,28 @@ describe("chip brand marks", () => {
     expect(WORDMARK.d).toEqual(paths("public/brand/reverse.svg"));
   });
 });
+
+describe("gap advice check", () => {
+  it("rejects improvised bank advice and keeps rule-pack advice", async () => {
+    const { gapAdviceFollowsRules } = await import("@/lib/copilot");
+    const missing = ["Registered Japanese address", "My Number registered"];
+    const bad = "First, get a temporary address or use a friend's address. Then go to Japan Post Bank and say: 「日本郵便銀行に開設したいです。住所は登録済みです。」";
+    const good = "Go to Beppu City Hall first and say: 「転入届を出したいです」(Tennyū-todoke o dashitai desu).";
+    expect(gapAdviceFollowsRules(bad, missing)).toBe(false);
+    expect(gapAdviceFollowsRules(good, missing)).toBe(true);
+    expect(gapAdviceFollowsRules("Anything", ["Japanese phone number"])).toBe(true);
+  });
+  it("falls back to the checked answer, labelled, when the live model improvises", async () => {
+    const { vi } = await import("vitest");
+    const { runCopilot } = await import("@/lib/copilot");
+    vi.stubGlobal("fetch", async (url: string) => new Response(JSON.stringify(
+      String(url).endsWith("/api/tags") ? { models: [{ name: "4real-japan:latest" }] }
+        : { message: { role: "assistant", content: "Use a friend's address until your chip is replaced." } })));
+    try {
+      const r = await runCopilot({ task: "gap_advice", template_id: "bank_account", missing: ["Registered Japanese address"] });
+      expect(r.source).toBe("saved");
+      expect(r.model).toBe("4real-japan");
+      expect(r.answer).toContain("転入届");
+    } finally { vi.unstubAllGlobals(); }
+  });
+});

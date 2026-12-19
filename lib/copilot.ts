@@ -77,7 +77,7 @@ Passport (Latin): surname ${i.surname_latin ?? ""}, given names ${i.given_latin 
       savedKey: `gap_advice:${req.template_id ?? "bank_account"}`,
       messages: [
         { role: "system", content: SYSTEM },
-        { role: "user", content: `Rule pack facts:\n${ruleText(entriesFor(...RULES.gap_advice))}\n\nTask: gap_advice. I want: ${req.template_id === "rental" ? "to rent an apartment" : "to open a bank account"}. My chip is missing: ${(req.missing ?? []).join(", ") || "nothing"}.\nTell me what to do first and the Japanese sentence to say.` },
+        { role: "user", content: `Rule pack facts:\n${ruleText(entriesFor(...RULES.gap_advice))}\n\nTask: gap_advice. I want: ${req.template_id === "rental" ? "to rent an apartment" : "to open a bank account"}. My chip is missing: ${(req.missing ?? []).join(", ") || "nothing"}.\nAnswer only from the rule pack facts. Start with the first step in the order that fixes what is missing. Do not suggest workarounds. Copy the Japanese sentence from the facts exactly.` },
       ],
     };
   }
@@ -105,6 +105,12 @@ export function validateCopilotRequest(req: Partial<CopilotRequest> | null | und
   return null;
 }
 
+/** If the registered address is missing, the advice must send the user to City Hall to file 転入届 first (rule pack: first-steps-order). */
+export function gapAdviceFollowsRules(answer: string, missing: string[]): boolean {
+  if (!missing.some((m) => /address|住所/i.test(m))) return true;
+  return answer.includes("転入届") && /city hall|市役所/i.test(answer);
+}
+
 export async function runCopilot(req: CopilotRequest): Promise<CopilotResponse> {
   const t0 = Date.now();
   const { messages, json, savedKey } = buildMessages(req);
@@ -122,6 +128,10 @@ export async function runCopilot(req: CopilotRequest): Promise<CopilotResponse> 
           source: "live-local-model", model: status.activeModel, answer: chosen.value, katakana: chosen.value, katakana_source: chosen.source,
           ms: Date.now() - t0, note: chosen.source === "checked" ? `Model output "${k ?? ""}" failed the katakana check; used the pre-checked spelling.` : undefined,
         };
+      }
+      if (req.task === "gap_advice" && !gapAdviceFollowsRules(out, req.missing ?? [])) {
+        // A small model can improvise. If its advice skips the step the rule pack requires, show the checked answer and say so.
+        return { ...fallback(req, savedKey, checked, t0, `Model answer didn't follow the rule pack ("${out.slice(0, 80)}…"); used the checked answer.`), model: status.activeModel };
       }
       return { source: "live-local-model", model: status.activeModel, answer: out, ms: Date.now() - t0 };
     } catch (e) {

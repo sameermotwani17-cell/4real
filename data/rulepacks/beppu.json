@@ -1,80 +1,243 @@
 {
   "id": "rulepack-jp-oita-beppu",
   "title": "Beppu City Rule Pack",
-  "version": "2026.12",
-  "size_note": "Demo pack. Real packs are signed and under 20 MB per city.",
+  "version": "2026.12.19",
+  "size_note": "Demo pack built from official Beppu City, Japan Post Bank, Japan Pension Service and APU sources (each entry lists its sources). Real packs are signed and under 20 MB per city.",
   "entries": [
     {
       "id": "first-steps-order",
-      "tags": ["gap", "bank", "city-hall", "arrive"],
-      "title": "The order of first steps in Japan",
-      "text": "Newcomers usually go: residence card at the airport → city hall moving-in notice (転入届) within 14 days → My Number and health insurance → bank account → phone contract → housing. Banks usually want a registered Japanese address, so city hall comes first."
+      "tags": [
+        "gap",
+        "bank",
+        "city-hall",
+        "arrive"
+      ],
+      "title": "The order of first steps in Beppu",
+      "text": "After you arrive: (1) residence card, given at the airport; (2) moving-in notice (転入届) at Beppu City Hall within 14 days of starting to live at your address; (3) National Health Insurance and the National Pension, at the same City Hall visit; (4) bank account: Japan Post Bank needs your registered address, so City Hall comes first (APU students open it at APU's bank session, and without the address registration they cannot open it that day); (5) phone contract; (6) other services.",
+      "confidence": "official",
+      "sources": [
+        "https://www.city.beppu.oita.jp/doc/seikatu/todokede_syoumei/sougou_annai/annai/01tennyu.pdf",
+        "https://www.apu.ac.jp/studentsupport/assets/file/orientation/english/2024FA_AddressRegistration_BankAccountOpening_not_APHouse_residents_E.pdf",
+        "https://admissions.apu.ac.jp/resource/load/src24/documents/Pre-Arrival_UG_ENG_25S.pdf"
+      ],
+      "checked": "2026-12-19"
     },
     {
       "id": "city-hall-moving-in",
-      "tags": ["gap", "city-hall", "arrive"],
-      "title": "City hall moving-in notice (転入届)",
-      "text": "Within 14 days of moving in, file the moving-in notice at Beppu City Hall. Bring your residence card and passport. Your address is then written on the back of the residence card and you are registered for My Number and National Health Insurance.",
+      "tags": [
+        "gap",
+        "city-hall",
+        "arrive"
+      ],
+      "title": "Moving-in notice (転入届) at Beppu City Hall",
+      "text": "File it within 14 days of the day you start living at your Beppu address (not the day you land). Place: Beppu City Hall, 1-15 Kaminoguchi-machi (別府市上野口町1-15), citizens' section. Bring your residence card (or your passport if you weren't given a card), your passport, and your housing contract to show the address. If you are moving from another city in Japan, also bring the move-out certificate (転出証明書). Opening hours: check with City Hall.",
       "say_ja": "転入届を出したいです。",
-      "say_romaji": "Tennyū-todoke o dashitai desu."
+      "say_romaji": "Tennyū-todoke o dashitai desu: \"I'd like to file a moving-in notice.\"",
+      "confidence": "official",
+      "sources": [
+        "https://www.city.beppu.oita.jp/doc/seikatu/todokede_syoumei/sougou_annai/annai/01tennyu.pdf",
+        "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/move-in_move-out.html",
+        "https://www.apu.ac.jp/studentsupport/assets/file/orientation/english/2024FA_AddressRegistration_BankAccountOpening_not_APHouse_residents_E.pdf"
+      ],
+      "checked": "2026-12-19"
     },
     {
       "id": "bank-requirements",
-      "tags": ["gap", "bank"],
-      "title": "Opening a bank account as a foreign resident",
-      "text": "Banks commonly ask for: residence card, a registered Japanese address, My Number, a Japanese phone number and often your passport. The name on forms must also be in full-width katakana (フリガナ). Many major banks are reported to be stricter for people in Japan under 6 months; Japan Post Bank is reported not to require 6 months, so newcomers often start there. Rules differ by bank: check with the branch."
+      "tags": [
+        "gap",
+        "bank"
+      ],
+      "title": "Opening a bank account (Japan Post Bank, ゆうちょ銀行)",
+      "text": "Most international students in Beppu start with Japan Post Bank: APU uses it for tuition and AP House rent. You need a residence card that shows your current address and is valid for more than 3 months; with a stay of 3 months or less and no residence card you can't open one. Japan Post is reported not to have the 6-month rule that many other banks use. APU's session asks you to bring your passport, residence card, student ID number, a black ballpoint pen (not erasable) and an inkan if you have one. It can take about a month before the account can be used, so bring enough money. For the first 6 months you count as a non-resident for overseas transfers; after 6 months, update this at the counter with your residence card and bankbook. Rules differ by bank: check with the branch.",
+      "confidence": "official",
+      "sources": [
+        "https://www.jp-bank.japanpost.jp/kaisetu/pdf/kaisetu_en.pdf",
+        "https://www.jp-bank.japanpost.jp/app/tetsuzuki/pdf/guide_en_detail.pdf",
+        "https://admissions.apu.ac.jp/resource/load/src24/documents/Pre-Arrival_UG_ENG_25S.pdf",
+        "https://www.apu.ac.jp/studentsupport/assets/file/orientation/english/2024FA_AddressRegistration_BankAccountOpening_not_APHouse_residents_E.pdf",
+        "https://www.ms.u-tokyo.ac.jp/kyoumu/af0e09fda625f72d752576c7d8df81efc92655e2.pdf",
+        "https://en.juntendo.ac.jp/international-student-life/daily-life/money.html",
+        "https://metropolisjapan.com/how-to-open-a-bank-account-as-a-foreign-resident-in-japan/"
+      ],
+      "checked": "2026-12-19"
     },
     {
       "id": "bank-katakana",
-      "tags": ["bank", "name"],
+      "tags": [
+        "bank",
+        "name"
+      ],
       "title": "Katakana name on bank forms",
-      "text": "Bank forms ask for your name in full-width katakana after the Latin name, family name first. Online forms try to convert it automatically; when that fails you must type it yourself, which many newcomers can't do. 4real proposes the katakana and you confirm it."
+      "text": "Bank forms ask for your name in full-width katakana after the Latin name, family name first. Online forms try to convert it automatically; when that fails you must type it yourself, which many newcomers can't do. 4real proposes the katakana and you confirm it.",
+      "confidence": "official",
+      "sources": [
+        "https://www.jp-bank.japanpost.jp/app/tetsuzuki/pdf/guide_en_detail.pdf",
+        "https://www.smbc.co.jp/kojin/sougou/gaikokukinyurei/pdf/eigo.pdf"
+      ],
+      "checked": "2026-12-19"
     },
     {
       "id": "bank-hanko",
-      "tags": ["bank"],
+      "tags": [
+        "bank"
+      ],
       "title": "Hanko (personal seal)",
-      "text": "Some account types need a registered hanko (seal); some app-based or no-passbook accounts don't. A cheap name seal can be made at a stationery or hanko shop."
+      "text": "Some account types need a registered hanko (seal); some app-based or no-passbook accounts don't. A cheap name seal can be made at a stationery or hanko shop.",
+      "confidence": "reported",
+      "sources": [
+        "https://www.apu.ac.jp/studentsupport/assets/file/orientation/english/2024FA_AddressRegistration_BankAccountOpening_not_APHouse_residents_E.pdf",
+        "https://www.jp-bank.japanpost.jp/app/tetsuzuki/pdf/guide_en_detail.pdf"
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "nhi",
+      "tags": [
+        "gap",
+        "city-hall",
+        "health",
+        "arrive"
+      ],
+      "title": "National Health Insurance (国民健康保険)",
+      "text": "Foreign residents staying more than 3 months must join National Health Insurance. Join at City Hall when you register your address: if you join later, premiums are charged back to the date you registered. Bring your residence card and passport. Premiums are based on last year's income; declare your income (even if it is zero) so a reduction can apply.",
+      "say_ja": "国民健康保険に加入したいです。",
+      "say_romaji": "Kokumin kenkō hoken ni kanyū shitai desu: \"I'd like to join National Health Insurance.\"",
+      "confidence": "official",
+      "sources": [
+        "https://www.city.meguro.tokyo.jp/kurashi/kokuho/kanyu_dattai/kanyu-gaikoku.html",
+        "https://www.kagawa-u.ac.jp/files/6817/4357/4562/3-2_.pdf"
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "pension-students",
+      "tags": [
+        "city-hall",
+        "pension",
+        "student"
+      ],
+      "title": "National Pension: the student special payment system",
+      "text": "Residents aged 20 to 59 are enrolled in the National Pension. Degree-seeking students can apply for the Special Payment System for Students (学生納付特例) at City Hall's pension counter, at a Japan Pension Service office, or online via Mynaportal; non-degree students (exchange, research) use the general exemption or postponement instead. It depends on last year's income, and you must reapply every year. Don't pay the slips that arrive until you get the result.",
+      "confidence": "official",
+      "sources": [
+        "https://www.nenkin.go.jp/service/pamphlet/kaigai/gakuseinouhutokurei.files/00English.pdf",
+        "https://www.nenkin.go.jp/international/english/japanese-system/nationalpension/np_exemption.html"
+      ],
+      "checked": "2026-12-19"
     },
     {
       "id": "trash-burnable",
-      "tags": ["local", "arrive", "trash"],
-      "title": "Trash day (demo schedule for Kitahama)",
-      "text": "Burnable trash: Tuesday and Friday mornings by 8:30, in the city's designated bag. Plastics and cans have separate days. Put trash out on the day, not the night before. (Demo schedule – check your district's calendar.)"
+      "tags": [
+        "local",
+        "arrive",
+        "trash"
+      ],
+      "title": "Putting out garbage in Beppu",
+      "text": "Burnable garbage goes in the city's green designated bag; non-burnable in a transparent bag; cans and bottles in a pink bag. Put it out at your neighbourhood collection point by 8:30 a.m. on the day itself, not the night before. Collection days differ by district: check the city's garbage calendar for your area. Up to five bags per collection. Items too big for a designated bag are bulky waste. You can also take household garbage to the Fujigatani Disposal Center yourself (a fee applies).",
+      "confidence": "official",
+      "sources": [
+        "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail68.html",
+        "https://www.city.beppu.oita.jp/doc/seikatu/gaikokujinmuke/ei/dailyliving.pdf",
+        "https://en.apu.ac.jp/studentsupport/page/content0365/Beppu_City_Garbage_Separation_E.pdf"
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "onsen-manners",
+      "tags": [
+        "local",
+        "onsen"
+      ],
+      "title": "Onsen (hot spring) manners in Beppu",
+      "text": "Wash your body before you get in. Don't put your towel in the water; don't swim or put your head under. In local community baths (jimosen) don't sit on the edge of the tub. Greet people, keep quiet, no photos, tie up long hair, and wipe off water before going into the changing room. Tattoos: many baths still refuse them, but Beppu has many that accept them (Takegawara Onsen is reported to); ask at the front desk first, or use a private bath (kashikiri-buro).",
+      "confidence": "reported",
+      "sources": [
+        "https://beppu-tourism.com/?p=3329",
+        "https://www.japan.travel/en/uk/inspiration/onsen-hot-springs-on-tattoos-and-etiquette/"
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "emergency",
+      "tags": [
+        "local",
+        "emergency"
+      ],
+      "title": "Emergency numbers",
+      "text": "Police: 110. Fire and ambulance: 119. Both are free, from any phone, 24 hours. Say your address slowly, or the name of a nearby landmark.",
+      "confidence": "official",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "National numbers: general knowledge."
     },
     {
       "id": "otoshi",
-      "tags": ["local", "restaurant"],
+      "tags": [
+        "local",
+        "restaurant"
+      ],
       "title": "Otoshi (お通し) and no tipping",
-      "text": "At an izakaya, a small first dish (otoshi) arrives without ordering. It is a normal seating charge of a few hundred yen. Tipping is not done in Japan."
+      "text": "At an izakaya, a small first dish (otoshi) arrives without ordering. It is a normal seating charge of a few hundred yen. Tipping is not done in Japan.",
+      "confidence": "reported",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "Cultural guidance: general knowledge, not an official rule."
     },
     {
       "id": "chotto-muzukashii",
-      "tags": ["individual", "housing", "phrase"],
+      "tags": [
+        "individual",
+        "housing",
+        "phrase"
+      ],
       "title": "ちょっと難しいですね (chotto muzukashii desu ne)",
       "text": "Literally 'it's a bit difficult'. In practice it is a polite no. With housing it usually means the landlord is worried about something specific: no guarantor, no local income or no rent history in Japan. Offering verified proof can change the answer.",
       "say_ja": "何が必要ですか？",
-      "say_romaji": "Nani ga hitsuyō desu ka?"
+      "say_romaji": "Nani ga hitsuyō desu ka?",
+      "confidence": "reported",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "Cultural guidance: general knowledge, not an official rule."
     },
     {
       "id": "kento-shimasu",
-      "tags": ["individual", "phrase"],
+      "tags": [
+        "individual",
+        "phrase"
+      ],
       "title": "検討します (kentō shimasu)",
-      "text": "Literally 'we will consider it'. In business it is often a soft no. Don't wait for an answer; ask what would help, or follow up politely once."
+      "text": "Literally 'we will consider it'. In business it is often a soft no. Don't wait for an answer; ask what would help, or follow up politely once.",
+      "confidence": "reported",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "Cultural guidance: general knowledge, not an official rule."
     },
     {
       "id": "shako-jirei",
-      "tags": ["individual", "phrase"],
+      "tags": [
+        "individual",
+        "phrase"
+      ],
       "title": "社交辞令 (shakō jirei): polite pleasantries",
       "text": "Phrases like 今度ランチでも行きましょう ('let's grab lunch sometime') are usually social politeness, not a fixed plan. Reply warmly. If you really want to go, suggest a specific day later; if they give a date, it's real.",
       "say_ja": "ぜひ！",
-      "say_romaji": "Zehi!"
+      "say_romaji": "Zehi!",
+      "confidence": "reported",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "Cultural guidance: general knowledge, not an official rule."
     },
     {
       "id": "guarantor",
-      "tags": ["housing"],
+      "tags": [
+        "housing"
+      ],
       "title": "Guarantor (連帯保証人) and guarantor companies (保証会社)",
-      "text": "Landlords often want a joint guarantor living in Japan. Newcomers usually use a guarantor company instead. Verified rent history and funds proof help pass the screening."
+      "text": "Landlords often want a joint guarantor living in Japan. Newcomers usually use a guarantor company instead. Verified rent history and funds proof help pass the screening.",
+      "confidence": "reported",
+      "sources": [],
+      "checked": "2026-12-19",
+      "note": "Cultural guidance: general knowledge, not an official rule."
     }
   ]
 }

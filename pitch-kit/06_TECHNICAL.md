@@ -47,7 +47,7 @@ Fixed, tested code (no AI):
 
 **The local AI** (`lib/copilot.ts`, `lib/ollama.ts`, `ollama/Modelfile`):
 - **Model:** `4real-japan`, built from `qwen2.5:3b` with a system prompt and worked examples (e.g. 「ちょっと難しいですね」 = a polite no).
-- **Grounding:** answers are grounded in the **City Rule Pack** `data/rulepacks/beppu.json` (12 entries: first-steps order, city hall, bank requirements, trash days, etc.).
+- **Grounding:** answers are grounded in the **City Rule Pack** `data/rulepacks/beppu.json` (15 entries built from official Beppu City, Japan Post Bank, Japan Pension Service and APU sources; each lists its source links and whether it is "official" or "reported").
 - **Tasks:**
   - `transliterate_name`: Arabic/Latin → katakana; code-checked, then confirmed by the user.
   - `decode_phrase`: what someone really means.

@@ -7,6 +7,11 @@ export interface RuleEntry {
   text: string;
   say_ja?: string;
   say_romaji?: string;
+  /** official = from a city, government or university source; reported = from guides, check with the office. */
+  confidence?: "official" | "reported";
+  sources?: string[];
+  checked?: string;
+  note?: string;
 }
 
 export const RULE_PACK = pack as { id: string; title: string; version: string; entries: RuleEntry[] };
@@ -21,6 +26,6 @@ export function entriesTagged(tag: string): RuleEntry[] {
 
 export function ruleText(entries: RuleEntry[]): string {
   return entries
-    .map((e) => `- ${e.title}: ${e.text}${e.say_ja ? ` Say: ${e.say_ja} (${e.say_romaji})` : ""}`)
+    .map((e) => `- ${e.title}: ${e.text}${e.say_ja ? ` Say: ${e.say_ja} (${e.say_romaji})` : ""}${e.confidence === "reported" ? " (Reported: tell the user to check with the office.)" : ""}`)
     .join("\n");
 }
