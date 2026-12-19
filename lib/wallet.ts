@@ -13,6 +13,8 @@ export interface VerificationRequest {
   required_claims: { id: string; label: string; label_ja: string }[];
   nonce: string;
   created_at: string;
+  /** Signed by the verifier server, so any server instance can check it. */
+  server_signature?: string;
 }
 
 export interface ShareItem {

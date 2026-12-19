@@ -19,7 +19,7 @@ const verify = `// The customer's phone answers the request after their tap.
 const res = await fetch("/api/v1/verifications/verify", {
   method: "POST",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ presentation }),
+  body: JSON.stringify({ presentation, request }), // send back the signed request
 });
 const result = await res.json();
 if (result.verification_status === "SUCCESS") openAccount(result.form);`;

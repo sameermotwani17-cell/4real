@@ -121,7 +121,7 @@ export default function DemoClient() {
     for (let i = 1; i <= 6; i++) timers.current.push(window.setTimeout(() => setMorphN(i), i * 450));
     timers.current.push(window.setTimeout(async () => {
       const p = buildPresentation(bankReq, bank, wallet, CHIP, { katakana: k.katakana, phone: PERSONA.phoneJapan });
-      const r = await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p });
+      const r = await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p, request: bankReq });
       setBytes((b) => b + r.bytes_received);
       setBankRes(r); setBusy(null);
     }, 6 * 450 + 400));
@@ -130,7 +130,7 @@ export default function DemoClient() {
     setBusy("forge");
     const req = await api<VerificationRequest>("/api/v1/verifications/request", { template_id: "bank_account" });
     const p = buildPresentation(req, bank, wallet, CHIP, { katakana: kana?.katakana ?? PERSONA.nameKatakanaChecked, phone: PERSONA.phoneJapan, tamper: TAMPER });
-    setForgedRes(await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p }));
+    setForgedRes(await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p, request: req }));
     setBusy(null);
   }
 
@@ -144,7 +144,7 @@ export default function DemoClient() {
     setBusy("rent");
     const req = await api<VerificationRequest>("/api/v1/verifications/request", { template_id: "rental" });
     const p = buildPresentation(req, rental, wallet, CHIP, { katakana: kana?.katakana ?? PERSONA.nameKatakanaChecked });
-    const r = await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p });
+    const r = await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p, request: req });
     setBytes((b) => b + r.bytes_received);
     setRentRes(r); setBusy(null);
   }

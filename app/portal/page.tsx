@@ -29,7 +29,7 @@ export default function Portal() {
     if (!req) return;
     const wallet = await api<StoredCredential[]>("/api/demo/wallet?registered=1");
     const p = buildPresentation(req, t, wallet, CHIP, { katakana: PERSONA.nameKatakanaChecked, phone: PERSONA.phoneJapan });
-    setRes(await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p }));
+    setRes(await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p, request: req }));
     loadLog();
   }
 
