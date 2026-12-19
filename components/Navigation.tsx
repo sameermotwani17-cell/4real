@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const links = [["Passport", "/passport"], ["Institutions", "/portal"], ["Developers", "/developers"], ["Setup", "/setup"]];
+const links = [["Passport", "/passport"], ["Chip", "/chip"], ["Institutions", "/portal"], ["Developers", "/developers"], ["Setup", "/setup"]];
 
 export function Navigation() {
   const path = usePathname();

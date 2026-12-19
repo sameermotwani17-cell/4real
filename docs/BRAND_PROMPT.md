@@ -36,7 +36,7 @@ No flags or globes as the main symbol. No fingerprints, padlocks, shields, block
 1. **3 distinct logo directions:** for each, the concept in two sentences, the symbol, the wordmark and the lockup. Then develop the best one.
 2. **Final logo system:** primary lockup, symbol alone, wordmark alone, app icon (iOS/Android), favicon at 16 px, one-colour and reversed versions, clear space, minimum sizes, and do's and don'ts.
 3. **The "verified seal":** the stamp that appears when a credential checks out. It's the brand's hero moment. Include the states listed above.
-4. **The chip:** how the mark sits on a small round NFC chip (about 25 mm) and on its packaging.
+4. **The chip:** how the mark sits on the credit-card-size chip (85.6 × 54 × 2.2 mm, obsidian ceramic, the vermilion seal over the magnet ring) and on its packaging.
 5. **Typography:** a display face and a UI/text face (free or Google Fonts), with Arabic and Japanese partner fonts that match. Show a type scale.
 6. **Icons and illustration:** an icon style (stroke, corners, grid) and 6 example icons: tap, translate, belong, bank, home, city hall.
 7. **Motion:** how the tap → seal moment moves (under 1 second, confident, no bounce), and how one field morphs from Arabic into katakana.

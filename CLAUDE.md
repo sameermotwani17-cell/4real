@@ -7,4 +7,5 @@
 - The demo person lives in `data/persona.ts` (one file). Demo issuers are fictional and labelled "(demo)".
 - First market is Japan (katakana furigana, Prefecture → City → Chōme address order, Japanese era dates, FeliCa).
 - Frontend redesign is being done by Codex: the rules for what may change and what must stay visible are in `AGENTS.md`. Follow them too.
+- Hardware chip concept: `docs/hardware/CHIP.md`; 3D model in `components/chip/`, shown at `/chip`. The chip face draws the 4r symbol and wordmark from `components/chip/brand-paths.ts` (a test keeps it in sync with `public/brand/`).
 - The demo must keep working without Ollama (saved answers in `data/copilot-fallback.ts`).

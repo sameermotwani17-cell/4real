@@ -8,9 +8,11 @@ Product background: `docs/CONTEXT.md`. Brand: `docs/BRAND_PROMPT.md`. Other agen
 - Pages: `app/page.tsx`, `app/passport/page.tsx`, `app/portal/page.tsx`, `app/developers/page.tsx`, `app/setup/page.tsx`
 - The markup and classes in `app/demo/DemoClient.tsx`
 - `components/PassportView.tsx`, `components/Checklist.tsx`, `components/AiBadge.tsx`, `components/AiAnswer.tsx`
+- The page around the 3D chip: `app/chip/page.tsx`
 
 ## Don't touch
 - `lib/**`, `data/**`, `app/api/**`, `ollama/Modelfile`, `tests/**`, `package.json` scripts.
+- The chip model `components/chip/build.ts` (sizes are tested against `docs/hardware/CHIP.md`). If a brand SVG path changes, update `components/chip/brand-paths.ts` too (a test checks it).
 - In `DemoClient.tsx`, keep:
   - all state and the scene order (1 TAP → 2 TRANSLATE → 3 BELONG → End)
   - every `api(...)` call, with the same body, including `{ presentation, request }` sent to `/api/v1/verifications/verify`
@@ -41,7 +43,7 @@ Product background: `docs/CONTEXT.md`. Brand: `docs/BRAND_PROMPT.md`. Other agen
    - Scene 2: bank → double-tap → ✅, then "Try a forged card" → ❌
    - Scene 3: landlord → ✅
    - End card
-3. Open `/passport`, `/portal`, `/developers`, `/setup`: there should be no console errors.
+3. Open `/passport`, `/chip`, `/portal`, `/developers`, `/setup`: there should be no console errors.
 
 ## Git
 Work on a branch and open a pull request. `main` auto-deploys to the live demo at https://4real-phi.vercel.app, so don't push to it directly.

@@ -221,3 +221,7 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
 .terrain::after { width:29%; top:47%; left:49%; }
 @media(max-width:900px) { .brand-name { width:72px; } }
 @media(max-width:360px) { .brand-name { display:none; } }
+
+/* chip page (3D model) */
+.chip-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; }
+@media(max-width:900px) { .chip-layout { grid-template-columns:1fr; } }

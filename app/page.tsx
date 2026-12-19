@@ -17,7 +17,7 @@ export default function Home() {
           </div>
         </div>
         <div className="terrain">
-          <img src="/brand/chip-06.webp" alt="Red NFC chip with the 4r monogram on a layered paper map" fetchPriority="high" />
+          <img src="/brand/chip-06.webp" alt="The vermilion 4r seal on a layered paper map" fetchPriority="high" />
         </div>
       </section>
       <section className="journey" aria-label="How it works">

@@ -256,7 +256,7 @@ export default function DemoClient() {
                     <button disabled={!!busy} onClick={() => {setKana(null); setMorphN(0);}}>Cancel</button>
                   </>}
                   {bankRes && <div className="pill ok">Shared {bankRes.bytes_received.toLocaleString()} bytes with the bank · 0 to the cloud</div>}
-                  {kana.note && <div className="small muted">{kana.note}</div>}
+                  {kana.source !== "live-local-model" && <div className="small muted">Pre-checked spelling used: the local AI isn't connected.</div>}
                 </>
               ))}
 
