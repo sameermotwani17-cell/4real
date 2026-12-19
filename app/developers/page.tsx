@@ -44,8 +44,8 @@ const verifyOut = `{
 export default function Developers() {
   return (
     <main className="page stack" style={{ maxWidth: 900 }}>
-      <h1>Verify a foreign customer in 3 calls</h1>
-      <p className="muted" style={{ margin: 0 }}>Like Stripe for cards: you never touch passports or bank statements. You get signed yes/no answers already in your Japanese format.</p>
+      <section className="dochead"><small>Developers　 /　 API v1</small><h1>Verify a claim in three steps.</h1>
+      <p>Request the fields you need, collect a signed response and read the result in Japanese. Try these examples on your local server.</p></section>
 
       <div className="panel stack">
         <h2>1 · Ask for what you need</h2>

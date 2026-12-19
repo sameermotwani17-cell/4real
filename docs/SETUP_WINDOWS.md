@@ -119,6 +119,7 @@ Open **http://localhost:3000** in Chrome or Edge.
 - **Win + Alt + R** starts/stops recording (Xbox Game Bar), or use Clipchamp.
 - Put Chrome in full screen (**F11**) on `/demo`.
 - Click through the scenes: **TAP → TRANSLATE → BELONG**.
+- In the bank scene, choose **Review translation**, read the Japanese fields, then **Confirm and share**.
 - Videos are saved in `Videos\Captures`.
 
 ---

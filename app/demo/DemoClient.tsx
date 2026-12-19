@@ -17,22 +17,22 @@ import { formatJapaneseAddress } from "@/lib/translate/address";
 import { nationalityToJapanese, statusToJapanese } from "@/lib/translate/status";
 
 type Scene = 1 | 2 | 3 | 4;
-const SCENES: [Scene, string][] = [[1, "1 · TAP"], [2, "2 · TRANSLATE"], [3, "3 · BELONG"], [4, "End"]];
+const SCENES: [Scene, string][] = [[1, "01 Tap"], [2, "02 Translate"], [3, "03 Belong"], [4, "Recap"]];
 const SELF = { phone: PERSONA.phoneJapan };
 const TAMPER: Tamper = { credType: "ResidenceCard", key: "status_of_residence", value: "Engineer" };
 
 const statusPill = (s: FieldStatus) =>
-  s === "verified" ? <span className="pill ok">✅ Signed</span>
+  s === "verified" ? <span className="pill ok">✓ Signed</span>
   : s === "ai-confirmed" ? <span className="pill ai">AI · you confirmed</span>
-  : s === "self-declared" ? <span className="pill warn">⚠️ Self-declared</span>
-  : s === "missing" ? <span className="pill bad">Missing</span>
-  : <span className="pill bad">❌ Failed</span>;
+  : s === "self-declared" ? <span className="pill declared">✎ Self-declared</span>
+  : s === "missing" ? <span className="pill warn">◇ Missing</span>
+  : <span className="pill bad">× Failed</span>;
 
 function ResultBanner({ r, okText }: { r: VerifyResult; okText: string }) {
-  if (r.verification_status === "SUCCESS") return <div className="result ok">✅ Verified · {okText}</div>;
-  if (r.verification_status === "INCOMPLETE") return <div className="result warn">⚠️ Incomplete: something is missing</div>;
+  if (r.verification_status === "SUCCESS") return <div role="status" className="result ok">✓ Verified · {okText}</div>;
+  if (r.verification_status === "INCOMPLETE") return <div role="status" className="result warn">◇ Incomplete: something is missing</div>;
   return (
-    <div className="result bad">❌ Rejected
+    <div role="status" className="result bad">× Rejected
       <div className="small" style={{ fontWeight: 500, marginTop: 4 }}>{r.errors[0]}</div>
     </div>
   );
@@ -82,6 +82,7 @@ export default function DemoClient() {
   const registered = wallet.some((w) => w.credential.type === "ResidentRegistration");
   const byType = (t: string) => wallet.find((w) => w.credential.type === t);
 
+  useEffect(() => {window.scrollTo(0,0)}, [scene]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   async function snapChip() {
@@ -110,21 +111,25 @@ export default function DemoClient() {
     setBankReq(await api<VerificationRequest>("/api/v1/verifications/request", { template_id: "bank_account" }));
   }
   async function share() {
-    if (!bankReq) return;
+    if (!bankReq || busy) return;
     setBusy("share");
     const id = byType("NationalID")!, pp = byType("Passport")!;
     const k = await api<CopilotResponse>("/api/v1/copilot", {
       task: "transliterate_name",
       input: { arabic: String(claimsOf(id).name_ar), surname_latin: String(claimsOf(pp).surname_latin), given_latin: String(claimsOf(pp).given_latin), checked: PERSONA.nameKatakanaChecked },
     });
-    setKana(k);
-    for (let i = 1; i <= 6; i++) timers.current.push(window.setTimeout(() => setMorphN(i), i * 450));
-    timers.current.push(window.setTimeout(async () => {
+    setKana(k); setBusy(null);
+    for (let i = 1; i <= 6; i++) timers.current.push(window.setTimeout(() => setMorphN(i), i * 160));
+    }
+  async function confirmName() {
+      if (!bankReq || !kana || busy) return;
+      setBusy("confirm");
+      const k = kana;
       const p = buildPresentation(bankReq, bank, wallet, CHIP, { katakana: k.katakana, phone: PERSONA.phoneJapan });
       const r = await api<VerifyResult>("/api/v1/verifications/verify", { presentation: p, request: bankReq });
       setBytes((b) => b + r.bytes_received);
       setBankRes(r); setBusy(null);
-    }, 6 * 450 + 400));
+
   }
   async function forge() {
     setBusy("forge");
@@ -152,7 +157,7 @@ export default function DemoClient() {
   // morph rows for scene 2
   const id = byType("NationalID"), res = byType("ResidenceCard"), reg = byType("ResidentRegistration");
   const morphRows: [string, React.ReactNode, string, React.ReactNode][] = id && res ? [
-    ["Name", <span key="a" className="rtl" style={{ fontSize: 16 }}>{String(claimsOf(id).name_ar)}</span>, kana?.katakana ?? "…", kana?.source === "live-local-model" ? <span className="pill ai">AI</span> : <span className="pill">checked</span>],
+    ["Name", <span key="a" className="rtl" style={{ fontSize: 16 }}>{String(claimsOf(id).name_ar)}</span>, kana?.katakana ?? "…", kana?.source === "live-local-model" ? <span className="pill ai">AI</span> : <span className="pill">saved</span>],
     ["Born", <span key="b" className="rtl">{hijriDisplayArabic(String(claimsOf(id).dob_hijri))}</span>, toJapaneseEra(hijriToGregorian(String(claimsOf(id).dob_hijri))), <span className="pill">Hijri → 和暦</span>],
     ["Nationality", "SAU", nationalityToJapanese("SAU"), null],
     ["Status", String(claimsOf(res).status_of_residence), statusToJapanese(String(claimsOf(res).status_of_residence)), null],
@@ -164,37 +169,39 @@ export default function DemoClient() {
 
   return (
     <main className="page">
+      <div className="eyebrow">Interactive demo　 /　 Japan</div>
+      <h1 style={{marginTop:14}}>{["", "Arriving in Beppu", "Opening a bank account", "Finding a home", "Noura’s journey"][scene]}</h1>
       <div className="topbar">
         <div className="tabs">
-          {SCENES.map(([n, label]) => <button key={n} aria-pressed={scene === n} onClick={() => setScene(n)}>{label}</button>)}
+          {SCENES.map(([n, label]) => <button key={n} aria-pressed={scene === n} disabled={!!busy || (n===3 && !bankRes) || (n===4 && !rentRes)} onClick={() => setScene(n)}>{label}</button>)}
         </div>
         <div className="row">
           <OnlineBadge />
-          <span className="pill ok">☁️ 0 bytes to cloud</span>
-          <span className="pill">🔒 1 chip = 1 verified person</span>
+          <span className="pill ok">Local prototype</span>
+          <span className="pill">Simulated NFC</span>
           <AiBadge />
         </div>
       </div>
 
       {scene === 4 ? (
-        <div className="panel endcard stack">
-          <h1>Global Citizen Passport: the identity that moves with you.</h1>
+        <div className="panel endcard stack"><img src="/brand/4real.svg" width="150" alt="4real" style={{margin:"0 auto 12px"}}/>
+          <h1>Trust that moves with you.</h1>
           <p className="muted">TAP → TRANSLATE → BELONG</p>
           <div className="counters" style={{ maxWidth: 760, margin: "0 auto" }}>
             <div className="counter"><b>0</b><span>bytes sent to the cloud</span></div>
             <div className="counter"><b>{bytes.toLocaleString()}</b><span>bytes shared, only what was asked</span></div>
             <div className="counter"><b>0</b><span>passport scans stored by the bank</span></div>
-            <div className="counter"><b>100%</b><span>works offline</span></div>
+            <div className="counter"><b>1</b><span>simulated chip</span></div>
           </div>
           <p>No IT team? <a href="/portal">Use the portal</a>. Developers? <a href="/developers">3 API calls</a>.</p>
-          <h2>4real · trust that moves with you</h2>
+          <a href="/demo">Restart the demo →</a>
         </div>
       ) : (
         <div className="stage">
           {/* PHONE */}
           <div className="phone">
             <div className="screen">
-              <div className="status"><span>4real</span><span>{chip ? "Chip connected 🔗" : "No chip"}</span></div>
+              <div className="status"><img src="/brand/4real.svg" width="65" height="21" alt="4real" /><span>{chip ? "Chip connected" : "No chip"}</span></div>
 
               {scene === 1 && (!chip ? (
                 <div className="chipzone">
@@ -205,7 +212,7 @@ export default function DemoClient() {
               ) : (
                 <>
                   <div className="row" style={{ justifyContent: "space-between" }}>
-                    <b>👋 {PERSONA.displayName}</b>
+                    <b>{PERSONA.displayName}</b>
                     <span className="pill ok">Beppu pack loaded</span>
                   </div>
                   <PassportView wallet={wallet} newId={newId} phone={PERSONA.phoneJapan} />
@@ -220,22 +227,22 @@ export default function DemoClient() {
                   <ul className="check">
                     {plan?.shareList.map((s) => (
                       <li key={s.requirementId}>
-                        <span>{s.kind === "missing" ? "❌" : s.kind === "self" ? "⚠️" : "✅"}</span>
+                        <span>{s.kind === "missing" ? "×" : s.kind === "self" ? "◇" : "✓"}</span>
                         <span>{s.label}<div className="small muted">{s.kind === "ai" ? "AI translation from " : "from "}{s.from}</div></span>
                       </li>
                     ))}
                   </ul>
                   <div className="small muted">Never shared: ID number, passport number, card number, your actual balance.</div>
                   {byType("NationalID") && (
-                    <div onDoubleClick={share} title="Double-tap to share" style={{ cursor: "pointer" }}>
+                    <div onDoubleClick={share} title="Double-tap to preview" style={{ cursor: "pointer" }}>
                       <CredentialCard sc={byType("NationalID")!} />
                     </div>
                   )}
-                  <button className="primary" onClick={share} disabled={busy === "share"}>Double-tap card to share</button>
+                  <button className="primary" onClick={share} disabled={!!busy}>Review translation</button>
                 </>
               ) : (
                 <>
-                  <b>Translating for Japan · on this phone</b>
+                  <b>Review the Japanese fields</b>
                   {morphRows.slice(0, morphN).map(([label, from, to, tag]) => (
                     <div key={label} className="morph">
                       <div><div className="small muted">{label}</div>{from}</div>
@@ -243,6 +250,11 @@ export default function DemoClient() {
                       <div className="to">{to} {tag}</div>
                     </div>
                   ))}
+                  {!bankRes && morphN === 6 && <>
+                    <p>Is the katakana spelling correct? Confirm to share these fields with the bank.</p>
+                    <button className="primary" onClick={confirmName} disabled={!!busy}>Confirm and share</button>
+                    <button disabled={!!busy} onClick={() => {setKana(null); setMorphN(0);}}>Cancel</button>
+                  </>}
                   {bankRes && <div className="pill ok">Shared {bankRes.bytes_received.toLocaleString()} bytes with the bank · 0 to the cloud</div>}
                   {kana.note && <div className="small muted">{kana.note}</div>}
                 </>
@@ -272,14 +284,14 @@ export default function DemoClient() {
               <>
                 <div className="panel stack">
                   <h2>Day 1 in Beppu</h2>
-                  {!chip ? <p className="muted">{PERSONA.displayName} lands at Oita airport with a Saudi ID, a passport and a new residence card. Snap the chip on to start.</p> : (
+                  {!chip ? <div className="route"><small>Saudi Arabia　 →　 Japan</small><b>Riyadh to Beppu</b><p>{PERSONA.displayName} just arrived in Japan. Connect her simulated chip to see what she needs for a bank account.</p></div> : (
                     <>
                       <Checklist template={bank} wallet={wallet} self={SELF} />
                       {!gapAi && <button className="primary" onClick={askGap} disabled={busy === "gap"}>Ask 4real: what do I need to open a bank account?</button>}
                       <AiAnswer r={gapAi} loading={busy === "gap"} />
                       <AiAnswer r={tipAi} />
                       {gapAi && !registered && <button className="primary" onClick={cityHall} disabled={busy === "city"}>Go to City Hall: file 転入届</button>}
-                      {registered && <div className="result ok">✅ Registered at Beppu City Hall · new card added to the chip</div>}
+                      {registered && <div role="status" className="result ok">✓ Registered at Beppu City Hall · new card added to the chip</div>}
                     </>
                   )}
                 </div>
@@ -291,13 +303,13 @@ export default function DemoClient() {
               <>
                 <div className="panel stack">
                   <div className="row" style={{ justifyContent: "space-between" }}>
-                    <h2 style={{ margin: 0 }}>🏦 {bank.verifier_name}</h2>
+                    <h2 style={{ margin: 0 }}>{bank.verifier_name}</h2>
                     <span className="pill">4real portal</span>
                   </div>
                   <div className="muted small">Template: {bank.name}</div>
-                  {!registered && <div className="result warn">Go back to scene 1 and register at City Hall first.</div>}
+                  {!registered && <div role="status" className="result warn">Go back to scene 1 and register at City Hall first.</div>}
                   {!bankReq ? (
-                    <button className="primary" onClick={startBank} disabled={!wallet.length}>Start check: ask the customer to tap</button>
+                    <button className="primary" onClick={startBank} disabled={!registered}>Start check: ask the customer to tap</button>
                   ) : !bankRes ? (
                     <>
                       <div className="bubble">Request <code>{bankReq.request_id}</code> sent · waiting for the customer to tap…</div>
@@ -327,7 +339,7 @@ export default function DemoClient() {
             {scene === 3 && (
               <>
                 <div className="panel stack">
-                  <h2>🏠 {rental.verifier_name}</h2>
+                  <h2>{rental.verifier_name}</h2>
                   {!rentRes ? (
                     <p className="muted">The agent hesitates: no Japanese guarantor, no rent history in Japan.</p>
                   ) : (
