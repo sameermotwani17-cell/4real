@@ -165,12 +165,30 @@ export default function DemoClient() {
     ["Funds", "Al-Noor Bank (demo) proof", "¥500,000以上（金額非開示）", null],
   ] : [];
 
+  // One plain line per step: what you're looking at and what to tap next.
+  const guide: React.ReactNode =
+    scene === 1 ? (!chip ? <>Noura just landed from Riyadh. <b>Tap “Snap chip”</b> to load the records her home country signed.</>
+      : !gapAi ? <>Her signed records are on the phone. <b>Ask 4real</b> what she still needs for a bank account.</>
+      : !registered ? <>She has no Japanese address yet, so the bank will say no. <b>Go to City Hall</b> first: it adds a new signed card.</>
+      : <>Registered. Now she can open a bank account. <b>Tap “Next”.</b></>)
+    : scene === 2 ? (!bankReq ? <>Now you’re the bank. <b>Start the check</b> to ask Noura’s phone for the fields it needs.</>
+      : !kana ? <>On the phone, Noura sees exactly what the bank asks for, and what it never gets. <b>Review translation.</b></>
+      : !bankRes ? <>Arabic becomes Japanese: katakana name, Japanese era date. <b>Confirm and share</b> if it looks right.</>
+      : !forgedRes ? <>The bank got a signed form in Japanese, and no passport scan. Now <b>try a forged card</b>.</>
+      : <>One changed word broke the signature, so it’s rejected. <b>Next: find a home.</b></>)
+    : scene === 3 ? (!landlordAi ? <>The landlord hesitates. <b>Ask what it means.</b></>
+      : !rentRes ? <>It’s a polite no. <b>Share her rent history</b> from home instead of a guarantor.</>
+      : !coworkerAi ? <>Approved, no guarantor needed. One more: <b>decode what the coworker said.</b></>
+      : <>That’s belonging. <b>Finish.</b></>)
+    : <>Everything she shared was signed by an issuer, and nothing went to the cloud.</>;
+
   const plan = bankReq && wallet.length ? planDisclosure(bank, wallet, { phone: PERSONA.phoneJapan }) : null;
 
   return (
     <main className="page">
       <div className="eyebrow">Interactive demo　 /　 Japan</div>
-      <h1 style={{marginTop:14}}>{["", "Arriving in Beppu", "Opening a bank account", "Finding a home", "Noura’s journey"][scene]}</h1>
+      <h1 style={{marginTop:14}}>{["", "Tap · Arriving in Beppu", "Translate · Opening a bank account", "Belong · Finding a home", "Noura’s first week"][scene]}</h1>
+      <p className="guide" aria-live="polite">{guide}</p>
       <div className="topbar">
         <div className="tabs">
           {SCENES.map(([n, label]) => <button key={n} aria-pressed={scene === n} disabled={!!busy || (n===3 && !bankRes) || (n===4 && !rentRes)} onClick={() => setScene(n)}>{label}</button>)}
@@ -185,7 +203,7 @@ export default function DemoClient() {
 
       {scene === 4 ? (
         <div className="panel endcard stack"><img src="/brand/4real.svg" width="150" alt="4real" style={{margin:"0 auto 12px"}}/>
-          <h1>Trust that moves with you.</h1>
+          <h1>Your verified life, readable in any country.</h1>
           <p className="muted">TAP → TRANSLATE → BELONG</p>
           <div className="counters" style={{ maxWidth: 760, margin: "0 auto" }}>
             <div className="counter"><b>0</b><span>bytes sent to the cloud</span></div>

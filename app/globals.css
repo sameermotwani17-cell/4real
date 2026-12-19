@@ -225,3 +225,38 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
 /* chip page (3D model) */
 .chip-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; }
 @media(max-width:900px) { .chip-layout { grid-template-columns:1fr; } }
+
+/* home: pitch sections (problem, how, who, trust) */
+.home .seal { color:var(--seal); }
+.hsection { margin-top:88px; display:grid; gap:18px; }
+.hsection > h2 { font-size:clamp(30px,3.6vw,48px); max-width:22ch; }
+.hsection .lede { color:var(--mute); font-size:clamp(16px,1.3vw,19px); max-width:60ch; }
+.hsection .journey { margin:18px 0 8px; }
+.hsection > .action { justify-self:start; }
+.problems,.who { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:12px; }
+.who { grid-template-columns:repeat(3,1fr); margin-top:0; }
+.problems article,.who article { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px; display:grid; gap:8px; align-content:start; }
+.problems small,.who small { color:var(--accent); }
+.problems p,.who p { color:var(--mute); }
+.who article:nth-child(2) { border-color:var(--seal); }
+.who a { color:var(--accent); font-weight:600; margin-top:4px; }
+.split { grid-template-columns:minmax(0,.8fr) minmax(0,2fr); gap:32px; align-items:start; }
+.split h2 { font-size:clamp(30px,3.2vw,44px); margin-top:16px; }
+.metrics.trust { grid-template-columns:repeat(4,1fr); margin:88px 0 40px; }
+.metrics.trust b { font-size:clamp(20px,2.2vw,30px); }
+.metrics.trust small { display:block; margin-top:6px; text-transform:none; letter-spacing:0; font:14px/1.4 'Inter Variable',system-ui,sans-serif; color:#c9cbd3; }
+.guide { color:var(--mute); font-size:17px; max-width:70ch; margin:10px 0 0; }
+.guide b { color:var(--ink); }
+@media(max-width:900px) {
+  .hsection { margin-top:56px; }
+  .problems { grid-template-columns:repeat(2,1fr); }
+  .who,.split { grid-template-columns:1fr; }
+  .split { gap:16px; }
+  .metrics.trust { grid-template-columns:repeat(2,1fr); row-gap:22px; margin-top:56px; }
+  .metrics.trust div:nth-child(3) { border-left:none; }
+}
+@media(max-width:560px) {
+  .problems { grid-template-columns:1fr; }
+  .hsection > .action { justify-self:stretch; justify-content:center; }
+  .intro .row .action { width:100%; justify-content:center; }
+}
