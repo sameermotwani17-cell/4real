@@ -18,7 +18,7 @@ function Step({ n, ok, title, children }: { n: number; ok: boolean | null; title
     <div className="panel stack" style={{ borderColor: ok ? "var(--ok)" : ok === false ? "var(--bad)" : undefined }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h2 style={{ margin: 0 }}>{n} · {title}</h2>
-        <span className={"pill " + (ok ? "ok" : ok === false ? "bad" : "")}>{ok ? "✅ Done" : ok === false ? "❌ Not yet" : "…"}</span>
+        <span className={"pill " + (ok ? "ok" : ok === false ? "bad" : "")}>{ok ? "✓ Done" : ok === false ? "× Not yet" : "…"}</span>
       </div>
       {children}
     </div>
@@ -42,8 +42,8 @@ export default function Setup() {
 
   return (
     <main className="page stack" style={{ maxWidth: 900 }}>
-      <h1>Connect the local AI</h1>
-      <p className="muted" style={{ margin: 0 }}>This page checks your laptop live every few seconds. Fix the first ❌, and the next step turns green. Full guide: <code>docs/SETUP_WINDOWS.md</code>.</p>
+      <div className="eyebrow">Device setup</div><h1>Connect the local AI</h1>
+      <p className="muted" style={{ margin: 0 }}>Checks refresh automatically. Complete each step to switch from saved answers to the local model. Full guide: <code>docs/SETUP_WINDOWS.md</code>.</p>
 
       <Step n={1} ok={true} title="App is running">
         <p className="muted small" style={{ margin: 0 }}>You're seeing this page, so <code>npm run dev</code> works.</p>
@@ -62,14 +62,14 @@ export default function Setup() {
         {s && !s.hasModel && <><p style={{ margin: 0 }}>In PowerShell, inside the 4real folder:</p><Copy text={`ollama create ${s.model} -f ollama\\Modelfile`} /><p className="small muted" style={{ margin: 0 }}>Until then the app uses the base model if it's there, or saved answers.</p></>}
       </Step>
 
-      <Step n={5} ok={live} title="Test the brain">
+      <Step n={5} ok={live} title="Test the local model">
         <p className="muted small" style={{ margin: 0 }}>Sends 3 test questions to the model on this laptop. The first answer can take a minute while the model loads.</p>
         <button className="primary" onClick={run} disabled={running}>{running ? "Running…" : "Run test"}</button>
         {tests?.map((t) => (
           <div key={t.name} className="bubble ai">
             <b>{t.name}</b>
             <div style={{ whiteSpace: "pre-wrap" }}>{t.answer}</div>
-            <div className="small muted">{t.source === "live-local-model" ? `🧠 ${t.model} · ${(t.ms / 1000).toFixed(1)}s` : `Saved answer · ${t.note ?? ""}`}</div>
+            <div className="small muted">{t.source === "live-local-model" ? `${t.model} · ${(t.ms / 1000).toFixed(1)}s` : `Saved answer · ${t.note ?? ""}`}</div>
           </div>
         ))}
       </Step>

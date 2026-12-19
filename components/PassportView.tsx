@@ -26,7 +26,7 @@ function Fields({ sc }: { sc: StoredCredential }) {
     rows.push(["Address", `〒${c.postal_code} ${formatJapaneseAddress(c.address_jp as Record<string, string>)}`]);
     rows.push(["My Number", c.my_number_registered ? "Registered (number hidden)" : "Not registered"], ["Registered", String(c.registered_on)]);
   } else if (t === "FundsProof") {
-    rows.push(["Funds", c.funds_at_least_jpy_500000 ? "≥ ¥500,000 equivalent ✅" : "below ¥500,000"], ["As of", String(c.as_of)], ["Amount", "Not on the chip, only the yes/no"]);
+    rows.push(["Funds", c.funds_at_least_jpy_500000 ? "≥ ¥500,000 equivalent" : "below ¥500,000"], ["As of", String(c.as_of)], ["Amount", "Not on the chip, only the yes/no"]);
   } else if (t === "RentHistory") {
     rows.push(["Rent paid on time", String(c.rent_on_time)], ["Lease", String(c.lease_period)], ["Monthly rent", "Hidden unless asked"]);
   }
@@ -68,7 +68,7 @@ export function PassportView({ wallet, newId, phone }: { wallet: StoredCredentia
           </section>
         );
       })}
-      {phone && <div className="self"><b>📱 Japanese phone:</b> {phone} <span className="pill warn">Self-declared, not signed</span></div>}
+      {phone && <div className="self"><b>Japanese phone:</b> {phone} <span className="pill declared">Self-declared, not signed</span></div>}
     </div>
   );
 }

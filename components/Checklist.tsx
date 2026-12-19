@@ -11,10 +11,10 @@ export function Checklist({ template, wallet, self }: { template: Template; wall
         <b>Ready for: {template.name}</b>
         <span className={"pill " + (g.missing.length ? "bad" : "ok")}>{g.ready}/{g.total}</span>
       </div>
-      <ul className="check">
+      <div className="progress"><div style={{width: (100*g.ready/g.total)+"%"}} /></div><ul className="check">
         {g.items.map((i) => (
           <li key={i.requirement.id}>
-            <span>{i.status === "ready" ? "✅" : i.status === "self-declared" ? "⚠️" : "❌"}</span>
+            <span className={i.status} aria-label={i.status} role="img">{i.status === "ready" ? "✓" : i.status === "self-declared" ? "✎" : "◇"}</span>
             <span>{i.requirement.label} <span className="muted small">{i.requirement.label_ja}</span>
               {i.via && <span className="muted small"> · {i.via.label}</span>}</span>
             {i.status === "missing" && i.hints[0] && <span className="hint">→ {i.hints[0].title}</span>}
