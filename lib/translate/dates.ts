@@ -13,10 +13,11 @@ function hijriParts(d: Date) {
 export function hijriToGregorian(hijri: string): string {
   const [y, m, d] = hijri.split("-").map(Number);
   if (!y || !m || !d) throw new Error("Bad Hijri date: " + hijri);
-  const approxYear = Math.floor(y * 0.970229 + 621.5643);
-  const approxDayOfYear = Math.floor(((m - 1) * 29.53 + d) * 0.970229);
-  const start = Date.UTC(approxYear, 0, 1) + (approxDayOfYear - 60) * 86400000;
-  for (let i = 0; i < 160; i++) {
+  // Days since the Hijri epoch (19 July 622, proleptic Gregorian), then search around the estimate.
+  const epoch = Date.UTC(622, 6, 19);
+  const approxDays = Math.round((y - 1) * 354.367 + (m - 1) * 29.5306 + (d - 1));
+  const start = epoch + (approxDays - 45) * 86400000;
+  for (let i = 0; i < 90; i++) {
     const date = new Date(start + i * 86400000);
     const p = hijriParts(date);
     if (p.y === y && p.m === m && p.d === d) return date.toISOString().slice(0, 10);
