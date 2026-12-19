@@ -201,7 +201,7 @@ export default function DemoClient() {
           {/* PHONE */}
           <div className="phone">
             <div className="screen">
-              <div className="status"><img src="/brand/4real.svg" width="65" height="21" alt="4real" /><span>{chip ? "Chip connected" : "No chip"}</span></div>
+              <div className="status"><img src="/brand/4r.svg" width="32" height="27" alt="4real" /><span>{chip ? "Chip connected" : "No chip"}</span></div>
 
               {scene === 1 && (!chip ? (
                 <div className="chipzone">

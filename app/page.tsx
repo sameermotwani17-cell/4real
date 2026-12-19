@@ -16,7 +16,9 @@ export default function Home() {
             <a className="secondary" href="/portal">For institutions →</a>
           </div>
         </div>
-        <img className="terrain" src="/brand/chip.webp" alt="The red 4real chip on a layered paper map" fetchPriority="high" />
+        <div className="terrain">
+          <img src="/brand/chip-06.webp" alt="Red NFC chip with the 4r monogram on a layered paper map" fetchPriority="high" />
+        </div>
       </section>
       <section className="journey" aria-label="How it works">
         {steps.map(([title, text], i) => <article key={title}>
