@@ -120,11 +120,12 @@ mark("beEnd");
 
 const video = p.video();
 await ctx.close();
-const final = path.join(OUT, "4real-demo-live.webm");
-if (fs.existsSync(final)) fs.rmSync(final);
-await video.saveAs(final); await video.delete();
+// A new name each run, so an old file that is still open (Windows locks it) never blocks the save.
+const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+const final = path.join(OUT, `4real-demo-live-${stamp}.webm`);
+await video.saveAs(final); await video.delete().catch(() => {});
 marks.badge = badge?.trim();
 if (failed) marks.stoppedEarly = String(failed.message || failed).split("\n")[0];
-fs.writeFileSync(path.join(OUT, "marks.json"), JSON.stringify(marks, null, 2));
+fs.writeFileSync(path.join(OUT, `marks-${stamp}.json`), JSON.stringify(marks, null, 2));
 await browser.close();
-console.log("\nDone. Send these two files:\n  " + final + "\n  " + path.join(OUT, "marks.json"));
+console.log("\nDone. Send these two files:\n  " + final + "\n  " + path.join(OUT, `marks-${stamp}.json`));
