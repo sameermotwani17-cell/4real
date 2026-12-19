@@ -67,7 +67,7 @@ const button = (name) => p.getByRole("button", { name }).first();
 let mx = 960, my = 540;
 async function click(name, after = 1800) {
   const el = button(name);
-  await el.waitFor({ state: "visible", timeout: 90_000 });
+  await el.waitFor({ state: "visible", timeout: 180_000 });
   await el.scrollIntoViewIfNeeded(); await wait(300);
   const bb = await el.boundingBox();
   const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
@@ -77,13 +77,21 @@ async function click(name, after = 1800) {
   await wait(after);
 }
 // Wait until the next button shows up (the AI has answered), then pause so the answer can be read.
-async function until(name, pause = 1500) { await button(name).waitFor({ state: "visible", timeout: 90_000 }); await wait(pause); }
+async function until(name, pause = 1500) {
+  console.log("  waiting for the AI…");
+  const t = Date.now();
+  await button(name).waitFor({ state: "visible", timeout: 180_000 });
+  console.log(`  AI answered in ${((Date.now() - t) / 1000).toFixed(1)} s`);
+  await wait(pause);
+}
 
 console.log("Recording…");
 await p.goto(BASE + "/demo"); await wait(1500);
 const badge = await p.getByText(/Live local model|Saved answers/).first().textContent().catch(() => "");
 console.log("AI badge:", badge?.trim());
 
+let failed = null;
+try {
 mark("tap"); await wait(800);
 await click("Snap chip", 1500);
 await click(/Ask 4real/, 300); await until(/City Hall/, 2500);
@@ -104,12 +112,19 @@ await click(/Share my rent/, 3000);
 await p.mouse.wheel(0, 300); await wait(1500);
 mark("beEnd");
 
+} catch (e) {
+  failed = e;
+  console.log("\nStopped early: " + (e.message || e).split("\n")[0]);
+  console.log("The video so far is still saved. Send me a screenshot of this message.");
+}
+
 const video = p.video();
 await ctx.close();
 const final = path.join(OUT, "4real-demo-live.webm");
 if (fs.existsSync(final)) fs.rmSync(final);
 await video.saveAs(final); await video.delete();
 marks.badge = badge?.trim();
+if (failed) marks.stoppedEarly = String(failed.message || failed).split("\n")[0];
 fs.writeFileSync(path.join(OUT, "marks.json"), JSON.stringify(marks, null, 2));
 await browser.close();
 console.log("\nDone. Send these two files:\n  " + final + "\n  " + path.join(OUT, "marks.json"));
