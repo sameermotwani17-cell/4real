@@ -1,6 +1,8 @@
-# 4real · Joined wordmark
+# 4real · 4r symbol and joined wordmark
 
-The 4 crossbar continues into the r. Use public/brand/4real.svg on paper and reverse.svg on ink. Leave clear space equal to a quarter of the mark height. Use the isolated 4 in app/icon.svg below 80 px. Never mirror the name in RTL layouts.
+Option 06 is the approved symbol. Use `public/brand/4r.svg` for the vermilion monogram. The favicon in `app/icon.svg` repeats its path on a rounded tile. Keep the paths in sync. The existing lowercase wordmark is `public/brand/4real.svg`, with `reverse.svg` for dark surfaces. Leave clear space equal to a quarter of the mark height. Never mirror either mark.
+
+Use the shared lockup in `components/Navigation.tsx`. At narrow widths the symbol stands alone. The homepage and simulated NFC chip use the same SVG as a CSS mask in `app/globals.css`. The blank `chip-06.webp` is the photo layer. Keep the SVG separate so the print stays sharp. The original wordmark photo is still used in the journey banner.
 
 ## Interface
 

@@ -10,7 +10,10 @@ export function Navigation() {
   return (
     <header onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
       <nav className="nav" aria-label="Main">
-        <a href="/" aria-label="4real home"><img src="/brand/4real.svg" width="104" height="34" alt="4real" /></a>
+        <a href="/" className="brand" aria-label="4real home">
+          <img src="/brand/4r.svg" width="43" height="36" alt="" />
+          <span className="brand-name" />
+        </a>
         <div className={open ? "links open" : "links"} id="links">
           {links.map(([name, href]) => <a key={href} href={href} aria-current={path === href ? "page" : undefined}>{name}</a>)}
         </div>

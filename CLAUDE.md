@@ -1,5 +1,6 @@
 # 4real — notes for coding agents
 
+- Brand assets: read `docs/BRAND.md`. Use the approved option 06 monogram at `public/brand/4r.svg` and keep the existing `public/brand/4real.svg` wordmark. The shared header lives in `components/Navigation.tsx`.
 - Read `docs/CONTEXT.md` first: it is the source of truth for the product (Global Citizen Passport, "Stripe for Identity"), its three levels (Institutional, Local, Individual) and the verification API shape.
 - Status: hackathon prototype built (Next.js app). See `README.md` for the layout. Run `npm test` and `npm run build` before pushing.
 - Core principles that any change must keep: zero cloud upload of identity data; every claim signed by an issuer (no self-issued claims; user-typed values are "self-declared"); AI runs on the device (Ollama locally), never on the chip, and never creates or changes signed data; selective disclosure (share only the requested fields).

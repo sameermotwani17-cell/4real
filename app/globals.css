@@ -53,7 +53,8 @@ a.action { color:var(--panel); }
 .intro h1 { font-size:clamp(48px,5.65vw,79px); line-height:1; letter-spacing:-.075em; margin:30px 0 24px; }
 .intro h1 span { color:var(--seal); }
 .intro p { font-size:clamp(17px,1.48vw,21px); max-width:41ch; color:var(--mute); line-height:1.5; margin-bottom:34px; }
-.terrain { width:100%; aspect-ratio:1.04; object-fit:cover; border-radius:26px; }
+.terrain { position:relative; width:100%; aspect-ratio:1.04; border-radius:26px; overflow:hidden; }
+.terrain img { position:absolute; width:100%; height:100%; object-fit:cover; }
 .secondary { background:transparent; }
 .journey { display:grid; grid-template-columns:repeat(3,1fr); margin:54px 0; border-block:1px solid var(--line); }
 .journey article { padding:32px; }
@@ -115,7 +116,7 @@ footer span { margin-right:auto; color:var(--mute); }
 .endcard h1 { font-size: 40px; }
 .steps li { margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-.chip { width:155px; aspect-ratio:1; margin:28px auto; background:var(--seal) url(/brand/reverse.svg) center / 70% auto no-repeat; border-radius:50%; box-shadow:inset 0 2px 3px #ffffff70,0 4px #af2f1f,0 15px 24px #55190833; }
+.chip { width:155px; aspect-ratio:1; margin:28px auto; position:relative; background:var(--seal); border-radius:50%; box-shadow:inset 0 2px 3px #ffffff70,0 4px #af2f1f,0 15px 24px #55190833; }
 .chipzone { margin-top:18px; padding:28px 14px; border:1px solid var(--line); background:var(--panel); }
 .chipzone button { width:100%; margin-top:24px; }
 .screen .status { align-items:center; margin:6px; }
@@ -163,7 +164,7 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
   .links a { padding:8px 0; }
   .menu { display:block; background:transparent; padding:8px 12px; border-radius:22px; }
   .nav .action { margin-left:auto; }
-  .nav img { width:84px; }
+  .brand img { width:34px; height:auto; }
   .nav,.intro .row { font-size:14px; }
   .action,.secondary { padding:10px 14px; gap:8px; }
   .page { padding-top:28px; }
@@ -208,3 +209,15 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
   .stage .screen .cred .top { padding-bottom:5px; }
   .stage .screen .cred dl, .stage .screen .cred .title { line-height:1.3; }
 }
+
+/* Option 06. Use the same geometry on the physical and simulated chip. */
+.brand { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.brand-name { display:block; width:91px; aspect-ratio:3.1; background:var(--ink); mask:url(/brand/4real.svg) center/contain no-repeat; }
+.terrain::after, .chip::after {
+  content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:50%; aspect-ratio:332/280; background:var(--bg);
+  mask:url(/brand/4r.svg) center/contain no-repeat;
+}
+.terrain::after { width:29%; top:47%; left:49%; }
+@media(max-width:900px) { .brand-name { width:72px; } }
+@media(max-width:360px) { .brand-name { display:none; } }
