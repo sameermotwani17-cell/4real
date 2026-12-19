@@ -21,7 +21,7 @@ A credit-card-size, battery-free chip that snaps magnetically onto the back of a
 Outline: 85.6 × 54.0 mm (ID-1 card size), corner radius 3.18 mm.
 
 ## Design decisions
-- **The seal marks where it snaps.** The vermilion "4" sits over the magnet centre, so the brand mark is also the alignment guide.
+- **The seal marks where it snaps.** The vermilion seal with the embossed 4r symbol sits over the magnet centre, so the brand mark is also the alignment guide.
 - **Orientation magnet.** The chip always lands the same way round, with the contact end pointing towards the top of the phone. The model places the magnet ring 20 mm below the phone's centre so the chip clears the camera bump.
 - **Perimeter antenna.** A loop round the edge (like a bank card) couples with a wide range of reader positions, and stays outside the magnet ring so the two don't overlap.
 - **Touch strip = physical presence.** For high-assurance actions (bank identity signing, lease attestation), the secure element signs only while the strip is touched. Because there's no battery, the strip works only during a tap, when the phone's field powers the chip. That's the point: it can't be triggered covertly.
