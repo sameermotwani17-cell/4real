@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="4real: land anywhere, already trusted">
+<style>
+text { font-family: Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+.a { animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+@keyframes k_word { 0%, 0% { opacity: 0; transform: translateY(24px); } 6% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_eye { 0%, 4% { opacity: 0; transform: translateY(24px); } 10% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_l1 { 0%, 8% { opacity: 0; transform: translateY(40px); } 14% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_l2 { 0%, 13% { opacity: 0; transform: translateY(40px); } 19% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_sub { 0%, 20% { opacity: 0; transform: translateY(24px); } 26% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_p1 { 0%, 34% { opacity: 0; transform: translateY(12px); } 40% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_p2 { 0%, 40% { opacity: 0; transform: translateY(12px); } 46% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_p3 { 0%, 46% { opacity: 0; transform: translateY(12px); } 52% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes k_phone { 0%, 0% { opacity: 0; transform: translateY(30px); } 6% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+#word { animation-name: k_word; } #eye { animation-name: k_eye; } #l1 { animation-name: k_l1; } #l2 { animation-name: k_l2; }
+#sub { animation-name: k_sub; } #p1 { animation-name: k_p1; } #p2 { animation-name: k_p2; } #p3 { animation-name: k_p3; } #phone { animation-name: k_phone; }
+@keyframes k_chip { 0%, 10% { opacity: 0; transform: translateY(-360px) rotate(-8deg); } 12% { opacity: 1; } 21% { transform: translateY(10px) rotate(0deg); } 24% { transform: translateY(-3px); } 26%, 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+#chip { animation-name: k_chip; transform-box: fill-box; transform-origin: center; }
+@keyframes k_flash { 0%, 21% { opacity: 0; transform: scale(.6); } 23% { opacity: .9; transform: scale(1); } 32%, 100% { opacity: 0; transform: scale(1.8); } }
+#flash { animation-name: k_flash; transform-box: fill-box; transform-origin: center; }
+@keyframes k_ring { 0%, 26% { opacity: 0; transform: scale(.4); } 28% { opacity: .85; } 44% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; transform: scale(2.6); } }
+.ring { animation-name: k_ring; transform-box: fill-box; transform-origin: center; }
+#r2 { animation-delay: .45s; } #r3 { animation-delay: .9s; }
+@keyframes k_glow { 0%, 20% { opacity: .05; } 30%, 90% { opacity: .22; } 100% { opacity: .05; } }
+#glow { animation-name: k_glow; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E8412C"/><stop offset="1" stop-color="#E8412C" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="560" rx="28" fill="#14161F"/>
+<circle id="glow" class="a" cx="1030.0" cy="286" r="300" fill="url(#g)"/>
+<g id="word" class="a"><g transform="translate(88 78) scale(0.58)"><path fill="#F6F2EA" fill-rule="evenodd" d="M0 57 42 1H74V57H84V26H106L107 36Q115 22 134 25V49Q109 44 109 67V99H84V78H74V99H50V78H0ZM50 23 24 57H50Z"/><path fill="#F6F2EA" fill-rule="evenodd" d="M205 69H153C156 82 172 84 180 76H204C194 111 128 110 128 62C128 11 209 8 205 69ZM154 54H181C178 40 157 40 154 54Z"/><path fill="#F6F2EA" fill-rule="evenodd" d="M259 26H283V99H259V91C241 111 207 96 207 62C207 28 240 13 259 33ZM232 62C232 83 259 83 259 62C259 41 232 41 232 62Z"/><path fill="#F6F2EA" fill-rule="evenodd" d="M287 1H310V99H287Z"/></g></g>
+<text id="eye" class="a" x="90" y="214" font-size="18" font-weight="800" letter-spacing="4" fill="#E8412C">GLOBAL CITIZEN PASSPORT</text>
+<text id="l1" class="a" x="84" y="300" font-size="80" font-weight="800" letter-spacing="-2" fill="#F6F2EA">Land anywhere.</text>
+<text id="l2" class="a" x="84" y="390" font-size="80" font-weight="800" letter-spacing="-2" fill="#E8412C">Already trusted.</text>
+<text id="sub" class="a" x="90" y="452" font-size="22" fill="#9AA0AE">Signed records  ·  Any country  ·  Zero cloud</text>
+<g id="phone" class="a">
+  <rect x="900" y="50" width="260" height="468" rx="46" fill="#1C1F29" stroke="#3A3E4B" stroke-width="2"/>
+  <rect x="922" y="72" width="86" height="86" rx="24" fill="#252935" stroke="#343845"/>
+  <circle cx="948" cy="98" r="13" fill="#14161F"/><circle cx="982" cy="132" r="13" fill="#14161F"/>
+</g>
+<circle id="r1" class="a ring" cx="1030.0" cy="286" r="40" fill="none" stroke="#E8412C" stroke-width="2.5"/>
+<circle id="r2" class="a ring" cx="1030.0" cy="286" r="40" fill="none" stroke="#E8412C" stroke-width="2.5"/>
+<circle id="r3" class="a ring" cx="1030.0" cy="286" r="40" fill="none" stroke="#E8412C" stroke-width="2.5"/>
+<g id="chip" class="a">
+  <rect x="974.0" y="197.0" width="112" height="178" rx="9" fill="#262A35" stroke="#4A4F5E" stroke-width="1.5"/>
+  <rect x="1016.0" y="215.0" width="28" height="22" rx="4" fill="#C9A64A"/>
+  <path d="M1030.0 215.0V237.0M1016.0 226.0H1044.0" stroke="#8E7430" stroke-width="1.2"/>
+  <circle cx="1030.0" cy="292" r="24" fill="#E8412C"/>
+  <path transform="translate(1013.0 277.7) scale(0.10240963855421686)" fill="#F6F2EA" fill-rule="evenodd" d="M0 162 133 0H199V42C211 21 235 8 261 8C300 8 332 38 332 73V118H246C224 118 212 131 212 151V280H135V214H0ZM77 150H140V73Z"/>
+  <rect x="1070.0" y="316" width="6" height="44" rx="3" fill="#9AA0AE" opacity=".7"/>
+</g>
+<circle id="flash" class="a" cx="1030.0" cy="292" r="30" fill="none" stroke="#F6F2EA" stroke-width="3"/>
+<g id="p1" class="a"><rect x="926.0" y="386" width="208" height="34" rx="17" fill="#262A35" stroke="#3A3E4B"/><text x="946.0" y="409" font-size="15" fill="#E8412C" font-weight="800">✓</text><text x="968.0" y="409" font-size="15" fill="#F6F2EA">Signed by the issuer</text></g>
+<g id="p2" class="a"><rect x="926.0" y="426" width="208" height="34" rx="17" fill="#262A35" stroke="#3A3E4B"/><text x="946.0" y="449" font-size="15" fill="#E8412C" font-weight="800">✓</text><text x="968.0" y="449" font-size="15" fill="#F6F2EA">Readable in Japan</text></g>
+<g id="p3" class="a"><rect x="926.0" y="466" width="208" height="34" rx="17" fill="#262A35" stroke="#3A3E4B"/><text x="946.0" y="489" font-size="15" fill="#E8412C" font-weight="800">✓</text><text x="968.0" y="489" font-size="15" fill="#F6F2EA">0 bytes to the cloud</text></g>
+
+</svg>

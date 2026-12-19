@@ -1,9 +1,6 @@
 <p align="center">
-  <img src="public/brand/4real.svg" alt="4real" width="260">
+  <img src="docs/readme/hero.svg" alt="4real: land anywhere, already trusted" width="100%">
 </p>
-
-<h3 align="center">The Global Citizen Passport</h3>
-<p align="center">Your verified life, readable in any country.</p>
 
 <p align="center">
   <a href="https://4real-phi.vercel.app/demo"><b>Live demo</b></a> ·
@@ -24,7 +21,7 @@ When you move country, your trust resets to zero. Your bank history, your rent r
 First market: Japan. APU Hackathon, Theme C: *The Next Billion Global Citizens*.
 
 <p align="center">
-  <img src="docs/hardware/renders/chip-on-phone.png" alt="The 4real chip on the back of a phone" width="640">
+  <img src="docs/readme/flow.svg" alt="Tap, translate, belong" width="100%">
 </p>
 
 ## What is real in this repo, and what is a concept
@@ -175,6 +172,10 @@ The result is `SUCCESS`, `INCOMPLETE` (something missing, with the gap named) or
 
 The demo shows this live: it changes one word on a residence card after signing, the digest no longer matches, and the bank rejects it.
 
+<p align="center">
+  <img src="docs/readme/tamper.svg" alt="Tamper test: one changed field is rejected" width="100%">
+</p>
+
 ## How the AI is kept safe (`lib/copilot.ts`)
 
 The AI is useful because it handles language and culture. It is dangerous if it can change facts. So:
@@ -190,7 +191,11 @@ In short: **the math decides, the AI explains.**
 ## The chip
 
 <p align="center">
-  <img src="docs/hardware/renders/chip-exploded.png" alt="Exploded view of the chip's five layers" width="640">
+  <img src="docs/readme/chip-layers.svg" alt="The chip's five layers" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/hardware/renders/chip-on-phone.png" alt="Render of the 4real chip on the back of a phone" width="560">
 </p>
 
 A credit-card-size (85.6 × 54.0 mm), 2.2 mm thick, battery-free chip that snaps magnetically onto the back of a phone. It does two things only: **store** the signed credentials and **sign** with a private key that never leaves it. The phone does everything else, the AI included.
@@ -273,6 +278,7 @@ data/
 app/                 Next.js pages and API routes
 components/chip/     The 3D chip (three.js), built from the spec
 ollama/Modelfile     The 4real-japan model
+scripts/readme-graphics.py   Builds the animated README graphics (docs/readme/)
 tests/core.test.ts   Core tests
 docs/                Product context, hardware spec, setup, research
 ```
