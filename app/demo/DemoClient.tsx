@@ -23,7 +23,7 @@ const TAMPER: Tamper = { credType: "ResidenceCard", key: "status_of_residence", 
 
 const statusPill = (s: FieldStatus) =>
   s === "verified" ? <span className="pill ok">✓ Signed</span>
-  : s === "ai-confirmed" ? <span className="pill ai">AI · you confirmed</span>
+  : s === "ai-confirmed" ? <span className="pill ai">✓ AI · you confirmed</span>
   : s === "self-declared" ? <span className="pill declared">✎ Self-declared</span>
   : s === "missing" ? <span className="pill warn">◇ Missing</span>
   : <span className="pill bad">× Failed</span>;
@@ -162,7 +162,7 @@ export default function DemoClient() {
     ["Nationality", "SAU", nationalityToJapanese("SAU"), null],
     ["Status", String(claimsOf(res).status_of_residence), statusToJapanese(String(claimsOf(res).status_of_residence)), null],
     ["Address", "Riyadh National Address (not shared)", reg ? formatJapaneseAddress(claimsOf(reg).address_jp as Record<string, string>) : "—", null],
-    ["Funds", "Al-Noor Bank proof", "¥500,000以上（金額非開示）", null],
+    ["Funds", "Al-Noor Bank (demo) proof", "¥500,000以上（金額非開示）", null],
   ] : [];
 
   const plan = bankReq && wallet.length ? planDisclosure(bank, wallet, { phone: PERSONA.phoneJapan }) : null;
@@ -177,8 +177,8 @@ export default function DemoClient() {
         </div>
         <div className="row">
           <OnlineBadge />
-          <span className="pill ok">Local prototype</span>
-          <span className="pill">Simulated NFC</span>
+          <span className="pill ok">Demo · 0 bytes to cloud</span>
+          <span className="pill">Simulated NFC · 1 chip = 1 verified person</span>
           <AiBadge />
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function DemoClient() {
                 <div className="bubble muted">Waiting for a request from the bank…</div>
               ) : !kana ? (
                 <>
-                  <b>Kitahama Bank asks for:</b>
+                  <b>Kitahama Bank (demo) asks for:</b>
                   <ul className="check">
                     {plan?.shareList.map((s) => (
                       <li key={s.requirementId}>

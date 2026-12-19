@@ -119,8 +119,8 @@ footer span { margin-right:auto; color:var(--mute); }
 .chipzone { margin-top:18px; padding:28px 14px; border:1px solid var(--line); background:var(--panel); }
 .chipzone button { width:100%; margin-top:24px; }
 .screen .status { align-items:center; margin:6px; }
-.phone { position:sticky; top:16px; }
-.screen { max-height:82vh; overflow:auto; scrollbar-width:thin; }
+.phone { align-self:start; }
+.screen { overflow-wrap:anywhere; }
 .topbar { margin:26px 0; }
 .tabs button { font-size:14px; border-radius:24px; }
 .panel:has(input[type=radio]) label,.switch { padding:15px; border-radius:14px; border:1px solid var(--line); }
@@ -170,7 +170,6 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
   .phone { position:static; max-width:460px; width:100%; margin:auto; }
   .screen { min-height:0; max-height:none; }
   .tabs button { padding:7px 10px; font-size:13px; }
-  .stage .screen:has(.cred) { max-height:70vh; }
   .stage .screen .primary { position:sticky; bottom:0; }
 }
 @media(max-width:560px) {
@@ -202,4 +201,10 @@ h3.muted.small { margin-block:6px!important; text-transform:uppercase; letter-sp
   .nav .action { padding:9px 12px; gap:5px; }
   .nav .action span { display:none; }
   .page.home { padding-bottom:34px; }
+}
+@media (min-width:901px) {
+  .stage .screen:has(.cred) .cred { padding:10px 12px; }
+  .stage .screen .cred dl { gap:2px 8px; }
+  .stage .screen .cred .top { padding-bottom:5px; }
+  .stage .screen .cred dl, .stage .screen .cred .title { line-height:1.3; }
 }
