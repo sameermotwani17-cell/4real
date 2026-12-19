@@ -5,6 +5,9 @@ import { Fragment } from "react";
 import { hijriDisplayArabic } from "@/lib/translate/dates";
 import { formatJapaneseAddress } from "@/lib/translate/address";
 import { statusToJapanese } from "@/lib/translate/status";
+import { Icon, StatusTag } from "./ui";
+
+const FLAG: Record<string, string> = { "🇸🇦": "SA", "🇯🇵": "JP" };
 
 const mask = (s: unknown) => "•••• " + String(s).slice(-3);
 
@@ -13,8 +16,8 @@ function Fields({ sc }: { sc: StoredCredential }) {
   const t = sc.credential.type;
   const rows: [string, React.ReactNode][] = [];
   if (t === "NationalID") {
-    rows.push(["Name", <span key="n" className="rtl big">{String(c.name_ar)}</span>]);
-    rows.push(["Born", <span key="d"><span className="rtl">{hijriDisplayArabic(String(c.dob_hijri))}</span> · {String(c.dob_hijri)} AH</span>]);
+    rows.push(["Name", <span key="n" className="rtl big" lang="ar">{String(c.name_ar)}</span>]);
+    rows.push(["Born", <span key="d"><span className="rtl" lang="ar">{hijriDisplayArabic(String(c.dob_hijri))}</span> · {String(c.dob_hijri)} AH</span>]);
     rows.push(["Nationality", String(c.nationality)], ["ID no.", mask(c.id_number) + " (never shared)"]);
   } else if (t === "Passport") {
     rows.push(["Surname", String(c.surname_latin)], ["Given names", String(c.given_latin)]);
@@ -26,7 +29,7 @@ function Fields({ sc }: { sc: StoredCredential }) {
     rows.push(["Address", `〒${c.postal_code} ${formatJapaneseAddress(c.address_jp as Record<string, string>)}`]);
     rows.push(["My Number", c.my_number_registered ? "Registered (number hidden)" : "Not registered"], ["Registered", String(c.registered_on)]);
   } else if (t === "FundsProof") {
-    rows.push(["Funds", c.funds_at_least_jpy_500000 ? "≥ ¥500,000 equivalent ✅" : "below ¥500,000"], ["As of", String(c.as_of)], ["Amount", "Not on the chip, only the yes/no"]);
+    rows.push(["Funds", c.funds_at_least_jpy_500000 ? "≥ ¥500,000 equivalent" : "below ¥500,000"], ["As of", String(c.as_of)], ["Amount", "Not on the chip, only the yes/no"]);
   } else if (t === "RentHistory") {
     rows.push(["Rent paid on time", String(c.rent_on_time)], ["Lease", String(c.lease_period)], ["Monthly rent", "Hidden unless asked"]);
   }
@@ -39,10 +42,10 @@ export function CredentialCard({ sc, isNew }: { sc: StoredCredential; isNew?: bo
     <div className={"cred" + (isNew ? " new" : "")}>
       <div className="top">
         <div>
-          <div className="title">{c.issuer.country} {c.title}</div>
+          <div className="title"><span className="flag">{FLAG[c.issuer.country] ?? c.issuer.country}</span>{c.title}</div>
           <div className="issuer">{c.issuer.name}</div>
         </div>
-        <span className="sig">✓ Signed</span>
+        <span className="sig"><Icon name="check" size={12} />Signed</span>
       </div>
       <Fields sc={sc} />
     </div>
@@ -63,12 +66,12 @@ export function PassportView({ wallet, newId, phone }: { wallet: StoredCredentia
         if (!cards.length) return null;
         return (
           <section key={g} className="stack" style={{ gap: 8 }}>
-            <h3 className="muted small" style={{ margin: 0 }}>{g}</h3>
+            <h3 className="group-title">{g}</h3>
             {cards.map((sc) => <CredentialCard key={sc.credential.id} sc={sc} isNew={sc.credential.id === newId} />)}
           </section>
         );
       })}
-      {phone && <div className="self"><b>📱 Japanese phone:</b> {phone} <span className="pill warn">Self-declared, not signed</span></div>}
+      {phone && <div className="self"><span className="row"><Icon name="phone" /><span><b>Japanese phone</b> {phone}</span></span><StatusTag s="self-declared" text="Self-declared, not signed" /></div>}
     </div>
   );
 }

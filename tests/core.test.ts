@@ -134,3 +134,21 @@ describe("copilot request check", () => {
     expect(validateCopilotRequest({ task: "transliterate_name", input: { checked: PERSONA.nameKatakanaChecked } })).toBeNull();
   });
 });
+
+describe("chip 3D model", () => {
+  it("matches the spec: 85.6 × 54.0 × 2.2 mm, five layers, 16 magnets", async () => {
+    const THREE = await import("three");
+    const { buildChip, makeMaterials } = await import("@/components/chip/build");
+    const layers = buildChip(makeMaterials());
+    const g = new THREE.Group(); layers.forEach((l) => g.add(l.group)); g.updateMatrixWorld(true);
+    const shell = new THREE.Box3();
+    g.traverse((o) => { if (o.name === "back-plate" || o.name === "front-shell") shell.expandByObject(o); });
+    const size = shell.getSize(new THREE.Vector3());
+    expect(+size.x.toFixed(2)).toBe(85.6);
+    expect(+size.z.toFixed(2)).toBe(54);
+    expect(+size.y.toFixed(2)).toBe(2.2);
+    expect(layers.map((l) => l.id)).toEqual(["back", "inlay", "ferrite", "magnets", "front"]);
+    let magnets = 0; g.traverse((o) => { if (/^magnet-\d+$/.test(o.name)) magnets++; });
+    expect(magnets).toBe(16);
+  });
+});

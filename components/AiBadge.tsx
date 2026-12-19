@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Icon } from "./ui";
 
 export interface SetupStatus { running: boolean; models: string[]; hasModel: boolean; hasBase: boolean; activeModel: string | null; model: string; baseModel: string }
 
@@ -17,10 +18,10 @@ export function useOllamaStatus(intervalMs = 8000) {
 
 export function AiBadge() {
   const s = useOllamaStatus();
-  if (!s) return <span className="pill">AI: checking…</span>;
+  if (!s) return <span><Icon name="spark" />AI: checking…</span>;
   return s.activeModel
-    ? <span className="pill ai">🧠 Live local model · {s.activeModel}</span>
-    : <a href="/setup" className="pill warn" style={{ textDecoration: "none" }}>🧠 Saved answers (connect Ollama →)</a>;
+    ? <span className="ai"><Icon name="spark" />Live local model · {s.activeModel}</span>
+    : <a href="/setup" className="warn" title="Connect Ollama to use the live model"><Icon name="spark" />Saved answers · connect AI</a>;
 }
 
 export function OnlineBadge() {
@@ -31,5 +32,5 @@ export function OnlineBadge() {
     addEventListener("online", u); addEventListener("offline", u);
     return () => { removeEventListener("online", u); removeEventListener("offline", u); };
   }, []);
-  return online ? <span className="pill">🌐 Online</span> : <span className="pill ok">✈️ Offline</span>;
+  return online ? <span><Icon name="wifi" />Online</span> : <span className="on"><Icon name="plane" />Offline</span>;
 }

@@ -25,6 +25,7 @@ Then open http://localhost:3000.
 |---|---|
 | `/demo` | The recording page: TAP → TRANSLATE → BELONG, about 60 seconds |
 | `/passport` | The digital passport and the bank-readiness checklist |
+| `/chip` | The hardware chip as an interactive 3D model (explode, snap to phone, download .glb/.stl) |
 | `/portal` | The institution side (no-code): templates, live checks, log |
 | `/developers` | The verification API |
 | `/setup` | Live Ollama checks and a test button |

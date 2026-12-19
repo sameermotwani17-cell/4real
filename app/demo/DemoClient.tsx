@@ -5,35 +5,46 @@ import { PassportView, CredentialCard } from "@/components/PassportView";
 import { Checklist } from "@/components/Checklist";
 import { AiAnswer } from "@/components/AiAnswer";
 import { AiBadge, OnlineBadge } from "@/components/AiBadge";
+import { Eyebrow, Icon, SealMark, StatusTag, type Status } from "@/components/ui";
 import { CHIP, PERSONA } from "@/data/persona";
 import { getTemplate } from "@/lib/templates";
 import { checkGaps } from "@/lib/gaps";
 import { buildPresentation, planDisclosure, type Tamper, type VerificationRequest } from "@/lib/wallet";
 import { claimsOf, type StoredCredential } from "@/lib/credentials";
 import type { CopilotResponse } from "@/lib/copilot";
-import type { VerifyResult, FieldStatus } from "@/lib/verifier";
+import type { VerifyResult } from "@/lib/verifier";
 import { hijriDisplayArabic, hijriToGregorian, toJapaneseEra } from "@/lib/translate/dates";
 import { formatJapaneseAddress } from "@/lib/translate/address";
 import { nationalityToJapanese, statusToJapanese } from "@/lib/translate/status";
 
 type Scene = 1 | 2 | 3 | 4;
-const SCENES: [Scene, string][] = [[1, "1 · TAP"], [2, "2 · TRANSLATE"], [3, "3 · BELONG"], [4, "End"]];
+const SCENES: [Scene, string][] = [[1, "Tap"], [2, "Translate"], [3, "Belong"], [4, "End"]];
 const SELF = { phone: PERSONA.phoneJapan };
 const TAMPER: Tamper = { credType: "ResidenceCard", key: "status_of_residence", value: "Engineer" };
 
-const statusPill = (s: FieldStatus) =>
-  s === "verified" ? <span className="pill ok">✅ Signed</span>
-  : s === "ai-confirmed" ? <span className="pill ai">AI · you confirmed</span>
-  : s === "self-declared" ? <span className="pill warn">⚠️ Self-declared</span>
-  : s === "missing" ? <span className="pill bad">Missing</span>
-  : <span className="pill bad">❌ Failed</span>;
+const CAPTIONS: Record<Scene, string> = {
+  1: "Day 1 in Beppu. Noura snaps her chip onto her phone.",
+  2: "The bank asks. Noura shares only what it needs, in Japanese.",
+  3: "A polite \u201cno\u201d from a landlord turns into a yes.",
+  4: "Trust that moves with you.",
+};
 
 function ResultBanner({ r, okText }: { r: VerifyResult; okText: string }) {
-  if (r.verification_status === "SUCCESS") return <div className="result ok">✅ Verified · {okText}</div>;
-  if (r.verification_status === "INCOMPLETE") return <div className="result warn">⚠️ Incomplete: something is missing</div>;
+  if (r.verification_status === "SUCCESS") return (
+    <div className="result ok" role="status">
+      <span className="seal-stamp"><Icon name="check" size={22} /></span>
+      <span className="t">Verified · {okText}</span>
+      <span className="d">{r.issuer_signatures.filter((x) => x.ok).length} issuer signatures and the chip signature checked</span>
+    </div>
+  );
+  if (r.verification_status === "INCOMPLETE") return (
+    <div className="result warn" role="status"><span className="x-stamp" style={{ borderColor: "var(--warn)", color: "var(--warn)" }}><Icon name="warn" size={20} /></span><span className="t">Incomplete</span><span className="d">Something the bank needs is missing.</span></div>
+  );
   return (
-    <div className="result bad">❌ Rejected
-      <div className="small" style={{ fontWeight: 500, marginTop: 4 }}>{r.errors[0]}</div>
+    <div className="result bad" role="status">
+      <span className="x-stamp"><Icon name="x" size={22} /></span>
+      <span className="t">Rejected</span>
+      <span className="d">{r.errors[0]}</span>
     </div>
   );
 }
@@ -41,12 +52,13 @@ function ResultBanner({ r, okText }: { r: VerifyResult; okText: string }) {
 function FormTable({ r }: { r: VerifyResult }) {
   return (
     <table className="form">
+      <thead><tr><th scope="col">Form field</th><th scope="col">Filled in</th><th scope="col" style={{ textAlign: "right" }}>Status</th></tr></thead>
       <tbody>
         {r.form.map((f, i) => (
-          <tr key={f.id} style={{ animationDelay: `${i * 120}ms` }}>
-            <th>{f.label_ja}<div className="small muted" style={{ fontWeight: 400 }}>{f.label}</div></th>
-            <td><div style={{ fontWeight: 600 }}>{f.value}</div>{f.note && <div className="small muted">{f.note}</div>}</td>
-            <td style={{ width: 1 }}>{statusPill(f.status)}</td>
+          <tr key={f.id} style={{ animationDelay: `${i * 90}ms` }}>
+            <th scope="row"><span lang="ja">{f.label_ja}</span><div className="sub">{f.label}</div></th>
+            <td><div style={{ fontWeight: 600 }} lang="ja">{f.value}</div>{f.note && <div className="sub">{f.note}</div>}</td>
+            <td className="st"><StatusTag s={f.status as Status} /></td>
           </tr>
         ))}
       </tbody>
@@ -152,8 +164,8 @@ export default function DemoClient() {
   // morph rows for scene 2
   const id = byType("NationalID"), res = byType("ResidenceCard"), reg = byType("ResidentRegistration");
   const morphRows: [string, React.ReactNode, string, React.ReactNode][] = id && res ? [
-    ["Name", <span key="a" className="rtl" style={{ fontSize: 16 }}>{String(claimsOf(id).name_ar)}</span>, kana?.katakana ?? "…", kana?.source === "live-local-model" ? <span className="pill ai">AI</span> : <span className="pill">checked</span>],
-    ["Born", <span key="b" className="rtl">{hijriDisplayArabic(String(claimsOf(id).dob_hijri))}</span>, toJapaneseEra(hijriToGregorian(String(claimsOf(id).dob_hijri))), <span className="pill">Hijri → 和暦</span>],
+    ["Name", <span key="a" className="rtl" lang="ar" style={{ fontSize: 16 }}>{String(claimsOf(id).name_ar)}</span>, kana?.katakana ?? "…", <span className="tag ai"><Icon name="ai" size={12} />{kana?.source === "live-local-model" ? "AI transliteration · confirmed by user" : "Checked spelling · confirmed by user"}</span>],
+    ["Born", <span key="b" className="rtl" lang="ar">{hijriDisplayArabic(String(claimsOf(id).dob_hijri))}</span>, toJapaneseEra(hijriToGregorian(String(claimsOf(id).dob_hijri))), <span className="tag">Hijri → 和暦</span>],
     ["Nationality", "SAU", nationalityToJapanese("SAU"), null],
     ["Status", String(claimsOf(res).status_of_residence), statusToJapanese(String(claimsOf(res).status_of_residence)), null],
     ["Address", "Riyadh National Address (not shared)", reg ? formatJapaneseAddress(claimsOf(reg).address_jp as Record<string, string>) : "—", null],
@@ -162,153 +174,181 @@ export default function DemoClient() {
 
   const plan = bankReq && wallet.length ? planDisclosure(bank, wallet, { phone: PERSONA.phoneJapan }) : null;
 
+  const phoneLabel = scene === 2 ? "On Noura's phone · shares" : "On Noura's phone";
+  const otherLabel = scene === 1 ? "What Noura sees next" : scene === 2 ? "At the bank (demo) · sees" : "At the estate agent (demo) · sees";
+
   return (
     <main className="page">
-      <div className="topbar">
-        <div className="tabs">
-          {SCENES.map(([n, label]) => <button key={n} aria-pressed={scene === n} onClick={() => setScene(n)}>{label}</button>)}
-        </div>
-        <div className="row">
+      <div className="demo-head">
+        <nav className="stepper" aria-label="Demo steps">
+          {SCENES.map(([n, label]) => (
+            <button key={n} aria-current={scene === n ? "step" : undefined} onClick={() => setScene(n)}>
+              {n < 4 ? <span className="n">{n}</span> : null}{label}
+            </button>
+          ))}
+        </nav>
+        <div className="trustbar" aria-label="Trust facts">
           <OnlineBadge />
-          <span className="pill ok">☁️ 0 bytes to cloud</span>
-          <span className="pill">🔒 1 chip = 1 verified person</span>
+          <span className="on"><Icon name="cloud" />0 bytes to cloud</span>
+          <span><Icon name="person" />1 chip = 1 verified person</span>
           <AiBadge />
         </div>
       </div>
 
+      {scene !== 4 && (
+        <p className="caption" aria-live="polite"><span className="step">STEP {scene} OF 3</span><span className="text">{CAPTIONS[scene]}</span></p>
+      )}
+
       {scene === 4 ? (
-        <div className="panel endcard stack">
-          <h1>Global Citizen Passport: the identity that moves with you.</h1>
-          <p className="muted">TAP → TRANSLATE → BELONG</p>
-          <div className="counters" style={{ maxWidth: 760, margin: "0 auto" }}>
+        <div className="panel endcard">
+          <SealMark size={56} />
+          <h1>The identity that moves with you.</h1>
+          <p className="lede">Tap → Translate → Belong. Noura&apos;s Saudi trust became a Japanese bank account and a home, without a single document leaving her phone.</p>
+          <div className="counters" style={{ width: "100%", maxWidth: 820 }}>
             <div className="counter"><b>0</b><span>bytes sent to the cloud</span></div>
             <div className="counter"><b>{bytes.toLocaleString()}</b><span>bytes shared, only what was asked</span></div>
             <div className="counter"><b>0</b><span>passport scans stored by the bank</span></div>
             <div className="counter"><b>100%</b><span>works offline</span></div>
           </div>
-          <p>No IT team? <a href="/portal">Use the portal</a>. Developers? <a href="/developers">3 API calls</a>.</p>
-          <h2>4real · trust that moves with you</h2>
+          <div className="row" style={{ justifyContent: "center" }}>
+            <a className="btn" href="/portal">Institution portal</a>
+            <a className="btn" href="/developers">API in 3 calls</a>
+            <button className="primary" onClick={() => setScene(1)}>Start again</button>
+          </div>
         </div>
       ) : (
         <div className="stage">
           {/* PHONE */}
-          <div className="phone">
-            <div className="screen">
-              <div className="status"><span>4real</span><span>{chip ? "Chip connected 🔗" : "No chip"}</span></div>
+          <div className="side">
+            <Eyebrow icon="phone">{phoneLabel}</Eyebrow>
+            <div className="phone">
+              <div className="screen">
+                <div className="status"><span className="brand"><SealMark size={16} />4real</span><span>{chip ? "Chip connected" : "No chip"}</span></div>
 
-              {scene === 1 && (!chip ? (
-                <div className="chipzone">
-                  <div className="chip" />
-                  <p><b>Snap your 4real chip onto the phone</b></p>
-                  <button className="primary" onClick={snapChip} disabled={busy === "chip"}>Snap chip</button>
-                </div>
-              ) : (
-                <>
-                  <div className="row" style={{ justifyContent: "space-between" }}>
-                    <b>👋 {PERSONA.displayName}</b>
-                    <span className="pill ok">Beppu pack loaded</span>
+                {scene === 1 && (!chip ? (
+                  <div className="chipzone">
+                    <div className="chip" aria-hidden="true" />
+                    <p><b>Snap your 4real chip onto the phone</b></p>
+                    <p className="small muted">No battery. The phone powers it.</p>
+                    <button className="primary" onClick={snapChip} disabled={busy === "chip"}>{busy === "chip" ? "Reading chip…" : "Snap chip"}</button>
                   </div>
-                  <PassportView wallet={wallet} newId={newId} phone={PERSONA.phoneJapan} />
-                </>
-              ))}
+                ) : (
+                  <>
+                    <div className="row between">
+                      <b>Welcome, {PERSONA.displayName}</b>
+                      <span className="tag ok"><Icon name="check" size={12} />Beppu pack loaded</span>
+                    </div>
+                    <PassportView wallet={wallet} newId={newId} phone={PERSONA.phoneJapan} />
+                  </>
+                ))}
 
-              {scene === 2 && (!bankReq ? (
-                <div className="bubble muted">Waiting for a request from the bank…</div>
-              ) : !kana ? (
-                <>
-                  <b>Kitahama Bank asks for:</b>
-                  <ul className="check">
-                    {plan?.shareList.map((s) => (
-                      <li key={s.requirementId}>
-                        <span>{s.kind === "missing" ? "❌" : s.kind === "self" ? "⚠️" : "✅"}</span>
-                        <span>{s.label}<div className="small muted">{s.kind === "ai" ? "AI translation from " : "from "}{s.from}</div></span>
-                      </li>
+                {scene === 2 && (!bankReq ? (
+                  <div className="bubble muted" style={{ marginTop: 40, textAlign: "center" }}>Waiting for the bank to ask…</div>
+                ) : !kana ? (
+                  <>
+                    <b>Kitahama Bank asks for {plan?.shareList.length} things</b>
+                    <ul className="check">
+                      {plan?.shareList.map((s) => (
+                        <li key={s.requirementId}>
+                          <span className="ico" style={{ color: s.kind === "missing" ? "var(--bad)" : s.kind === "self" ? "var(--warn)" : s.kind === "ai" ? "var(--ai)" : "var(--ok)" }}>
+                            <Icon name={s.kind === "missing" ? "x" : s.kind === "self" ? "edit" : s.kind === "ai" ? "ai" : "check"} label={s.kind} />
+                          </span>
+                          <span>{s.label}<div className="small muted">{s.kind === "ai" ? "AI translation from " : "from "}{s.from}</div></span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="callout small muted">Never shared: ID number, passport number, card number, your actual balance.</div>
+                    {byType("NationalID") && (
+                      <div onDoubleClick={share} title="Double-tap to share" style={{ cursor: "pointer" }}>
+                        <CredentialCard sc={byType("NationalID")!} />
+                      </div>
+                    )}
+                    <button className="primary block" onClick={share} disabled={busy === "share"}>Double-tap card to share</button>
+                  </>
+                ) : (
+                  <>
+                    <b>Translating for Japan · on this phone</b>
+                    {morphRows.slice(0, morphN).map(([label, from, to, tag]) => (
+                      <div key={label} className="morph">
+                        <div><div className="lbl">{label} · signed</div>{from}</div>
+                        <div className="arrow" aria-hidden="true">→</div>
+                        <div><div className="to" lang="ja">{to}</div>{tag}</div>
+                      </div>
                     ))}
-                  </ul>
-                  <div className="small muted">Never shared: ID number, passport number, card number, your actual balance.</div>
-                  {byType("NationalID") && (
-                    <div onDoubleClick={share} title="Double-tap to share" style={{ cursor: "pointer" }}>
-                      <CredentialCard sc={byType("NationalID")!} />
-                    </div>
-                  )}
-                  <button className="primary" onClick={share} disabled={busy === "share"}>Double-tap card to share</button>
-                </>
-              ) : (
-                <>
-                  <b>Translating for Japan · on this phone</b>
-                  {morphRows.slice(0, morphN).map(([label, from, to, tag]) => (
-                    <div key={label} className="morph">
-                      <div><div className="small muted">{label}</div>{from}</div>
-                      <div>→</div>
-                      <div className="to">{to} {tag}</div>
-                    </div>
-                  ))}
-                  {bankRes && <div className="pill ok">Shared {bankRes.bytes_received.toLocaleString()} bytes with the bank · 0 to the cloud</div>}
-                  {kana.note && <div className="small muted">{kana.note}</div>}
-                </>
-              ))}
+                    {bankRes && <div className="tag ok" style={{ justifySelf: "start" }}><Icon name="check" size={12} />Shared {bankRes.bytes_received.toLocaleString()} bytes with the bank · 0 to the cloud</div>}
+                    {kana.source === "saved" ? <div className="small muted">Pre-checked spelling used: the local AI isn&apos;t connected.</div> : kana.note && <div className="small muted">{kana.note}</div>}
+                  </>
+                ))}
 
-              {scene === 3 && (
-                <>
-                  <div className="bubble"><div className="small muted">Landlord said</div><div className="speech" style={{ fontSize: 20 }}>「ちょっと難しいですね…」</div></div>
-                  {!landlordAi && <button className="primary" onClick={() => decode("landlord", "ちょっと難しいですね")} disabled={busy === "landlord"}>What does this mean?</button>}
-                  <AiAnswer r={landlordAi} loading={busy === "landlord"} />
-                  {landlordAi && !rentRes && <button className="primary" onClick={shareRent} disabled={busy === "rent"}>Share my rent history (24/24)</button>}
-                  {rentRes && (
-                    <>
-                      <div className="bubble"><div className="small muted">Coworker said</div><div style={{ fontSize: 20 }}>「今度ランチでも行きましょう」</div></div>
-                      {!coworkerAi && <button className="primary" onClick={() => decode("coworker", "今度ランチでも行きましょう")} disabled={busy === "coworker"}>What does this mean?</button>}
-                      <AiAnswer r={coworkerAi} loading={busy === "coworker"} />
-                    </>
-                  )}
-                </>
-              )}
+                {scene === 3 && (
+                  <>
+                    <div className="bubble"><div className="who">Landlord said</div><div className="speech" lang="ja">「ちょっと難しいですね…」</div></div>
+                    {!landlordAi && <button className="primary block" onClick={() => decode("landlord", "ちょっと難しいですね")} disabled={busy === "landlord"}>What does this mean?</button>}
+                    <AiAnswer r={landlordAi} loading={busy === "landlord"} />
+                    {landlordAi && !rentRes && <button className="primary block" onClick={shareRent} disabled={busy === "rent"}>Share my rent history (24/24)</button>}
+                    {rentRes && (
+                      <>
+                        <div className="bubble"><div className="who">Coworker said</div><div className="speech" lang="ja">「今度ランチでも行きましょう」</div></div>
+                        {!coworkerAi && <button className="primary block" onClick={() => decode("coworker", "今度ランチでも行きましょう")} disabled={busy === "coworker"}>What does this mean?</button>}
+                        <AiAnswer r={coworkerAi} loading={busy === "coworker"} />
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
             </div>
           </div>
 
           {/* OTHER SIDE */}
-          <div className="stack">
+          <div className="side">
+            <Eyebrow icon={scene === 1 ? "city" : scene === 2 ? "bank" : "home"}>{otherLabel}</Eyebrow>
             {scene === 1 && (
               <>
                 <div className="panel stack">
-                  <h2>Day 1 in Beppu</h2>
-                  {!chip ? <p className="muted">{PERSONA.displayName} lands at Oita airport with a Saudi ID, a passport and a new residence card. Snap the chip on to start.</p> : (
+                  {!chip ? (
+                    <>
+                      <h2>Noura lands at Oita airport</h2>
+                      <p className="muted">She has a Saudi ID, a Saudi passport and a new Japanese residence card. In Japan none of it is in the right language, format or calendar. Snap the chip on to start.</p>
+                    </>
+                  ) : (
                     <>
                       <Checklist template={bank} wallet={wallet} self={SELF} />
-                      {!gapAi && <button className="primary" onClick={askGap} disabled={busy === "gap"}>Ask 4real: what do I need to open a bank account?</button>}
+                      {!gapAi && <button className="primary" onClick={askGap} disabled={busy === "gap"}>Ask 4real: what do I need for a bank account?</button>}
                       <AiAnswer r={gapAi} loading={busy === "gap"} />
                       <AiAnswer r={tipAi} />
                       {gapAi && !registered && <button className="primary" onClick={cityHall} disabled={busy === "city"}>Go to City Hall: file 転入届</button>}
-                      {registered && <div className="result ok">✅ Registered at Beppu City Hall · new card added to the chip</div>}
+                      {registered && (
+                        <div className="result ok" role="status"><span className="seal-stamp"><Icon name="check" size={22} /></span><span className="t">Registered at Beppu City Hall</span><span className="d">A signed address card was added to the chip.</span></div>
+                      )}
                     </>
                   )}
                 </div>
-                {registered && <button onClick={() => setScene(2)}>Next: open a bank account →</button>}
+                {registered && <button className="primary" style={{ justifySelf: "end" }} onClick={() => setScene(2)}>Next: open a bank account <Icon name="arrow" /></button>}
               </>
             )}
 
             {scene === 2 && (
               <>
                 <div className="panel stack">
-                  <div className="row" style={{ justifyContent: "space-between" }}>
-                    <h2 style={{ margin: 0 }}>🏦 {bank.verifier_name}</h2>
-                    <span className="pill">4real portal</span>
+                  <div className="row between">
+                    <h2 style={{ margin: 0 }}>{bank.verifier_name}</h2>
+                    <span className="tag">via 4real portal</span>
                   </div>
-                  <div className="muted small">Template: {bank.name}</div>
-                  {!registered && <div className="result warn">Go back to scene 1 and register at City Hall first.</div>}
+                  <div className="muted small">Form: {bank.name}</div>
+                  {!registered && <div className="result warn"><span className="x-stamp" style={{ borderColor: "var(--warn)", color: "var(--warn)" }}><Icon name="warn" size={20} /></span><span className="t">Noura isn&apos;t registered yet</span><span className="d">Go back to step 1 and register at City Hall first.</span></div>}
                   {!bankReq ? (
                     <button className="primary" onClick={startBank} disabled={!wallet.length}>Start check: ask the customer to tap</button>
                   ) : !bankRes ? (
                     <>
-                      <div className="bubble">Request <code>{bankReq.request_id}</code> sent · waiting for the customer to tap…</div>
-                      <ul className="check">{bankReq.required_claims.map((c) => <li key={c.id}><span>•</span><span>{c.label_ja} · <span className="muted">{c.label}</span></span></li>)}</ul>
+                      <div className="bubble">Request <code>{bankReq.request_id}</code> sent. Waiting for the customer to tap…</div>
+                      <ul className="check">{bankReq.required_claims.map((c) => <li key={c.id}><span className="ico muted"><Icon name="circle" /></span><span><span lang="ja">{c.label_ja}</span> · <span className="muted">{c.label}</span></span></li>)}</ul>
                     </>
                   ) : (
                     <>
                       <ResultBanner r={bankRes} okText="account can be opened" />
                       <FormTable r={bankRes} />
-                      <div className="row small muted">
-                        <span>Received {bankRes.bytes_received.toLocaleString()} bytes</span>·<span>0 passport scans stored</span>·<span>{bankRes.issuer_signatures.filter((s) => s.ok).length} issuer signatures checked</span>
+                      <div className="facts">
+                        <span>Received <b>{bankRes.bytes_received.toLocaleString()} bytes</b></span><span><b>0</b> passport scans stored</span><span><b>{bankRes.issuer_signatures.filter((s) => s.ok).length}</b> issuer signatures checked</span>
                       </div>
                     </>
                   )}
@@ -316,34 +356,34 @@ export default function DemoClient() {
                 {bankRes && (
                   <div className="panel stack">
                     <h3>Can someone fake it?</h3>
-                    <p className="muted small" style={{ margin: 0 }}>Change one word on the residence card (Student → Engineer, to get full work rights) and send it again.</p>
-                    {!forgedRes ? <button className="danger" onClick={forge} disabled={busy === "forge"}>Try a forged card</button> : <ResultBanner r={forgedRes} okText="" />}
+                    <p className="muted small">Change one word on the residence card (Student → Engineer, to get full work rights) and send it again.</p>
+                    {!forgedRes ? <button onClick={forge} disabled={busy === "forge"}><Icon name="x" />Try a forged card</button> : <ResultBanner r={forgedRes} okText="" />}
                   </div>
                 )}
-                {bankRes && <button onClick={() => setScene(3)}>Next: find a home →</button>}
+                {bankRes && <button className="primary" style={{ justifySelf: "end" }} onClick={() => setScene(3)}>Next: find a home <Icon name="arrow" /></button>}
               </>
             )}
 
             {scene === 3 && (
               <>
                 <div className="panel stack">
-                  <h2>🏠 {rental.verifier_name}</h2>
+                  <h2>{rental.verifier_name}</h2>
                   {!rentRes ? (
                     <p className="muted">The agent hesitates: no Japanese guarantor, no rent history in Japan.</p>
                   ) : (
                     <>
-                      <ResultBanner r={rentRes} okText="審査OK · no local guarantor needed" />
+                      <ResultBanner r={rentRes} okText="審査OK, no local guarantor needed" />
                       <FormTable r={rentRes} />
                     </>
                   )}
                 </div>
                 {rentRes && (
-                  <div className="panel">
+                  <div className="panel stack">
                     <h3>At the office the next week</h3>
-                    <p className="muted small" style={{ margin: 0 }}>Belonging is the small things too: knowing a polite pleasantry from a real plan.</p>
+                    <p className="muted small">Belonging is the small things too: knowing a polite pleasantry from a real plan.</p>
                   </div>
                 )}
-                {coworkerAi && <button onClick={() => setScene(4)}>Finish →</button>}
+                {coworkerAi && <button className="primary" style={{ justifySelf: "end" }} onClick={() => setScene(4)}>Finish <Icon name="arrow" /></button>}
               </>
             )}
           </div>

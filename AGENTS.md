@@ -3,14 +3,18 @@
 Your job is the **visual design** of the app. The logic, crypto, API and demo flow already work and are tested: don't change how they work.
 Product background: `docs/CONTEXT.md`. Brand: `docs/BRAND_PROMPT.md`. Other agent notes: `CLAUDE.md`.
 
+**Update (19 Dec):** a full "paper and seal" redesign is already on `main` (spec: `docs/ux-spec.md`, screenshots: `docs/ux-screens/`). Build on it: reuse the tokens in `app/globals.css` and the parts in `components/ui.tsx` (`Icon`, `SealMark`, `StatusTag`, `Eyebrow`) instead of starting a new base system. Check contrast with `node scripts/check-contrast.mjs`.
+
 ## Free to restyle
 - `app/globals.css` (put brand tokens here as CSS variables), `app/layout.tsx` (nav)
 - Pages: `app/page.tsx`, `app/passport/page.tsx`, `app/portal/page.tsx`, `app/developers/page.tsx`, `app/setup/page.tsx`
 - The markup and classes in `app/demo/DemoClient.tsx`
-- `components/PassportView.tsx`, `components/Checklist.tsx`, `components/AiBadge.tsx`, `components/AiAnswer.tsx`
+- `components/PassportView.tsx`, `components/Checklist.tsx`, `components/AiBadge.tsx`, `components/AiAnswer.tsx`, `components/ui.tsx`, `components/Nav.tsx`
+- The page around the 3D chip: `app/chip/page.tsx`
 
 ## Don't touch
 - `lib/**`, `data/**`, `app/api/**`, `ollama/Modelfile`, `tests/**`, `package.json` scripts.
+- The chip model: `components/chip/build.ts` (sizes are tested against `docs/hardware/CHIP.md`).
 - In `DemoClient.tsx`, keep:
   - all state and the scene order (1 TAP → 2 TRANSLATE → 3 BELONG → End)
   - every `api(...)` call, with the same body, including `{ presentation, request }` sent to `/api/v1/verifications/verify`
@@ -41,7 +45,7 @@ Product background: `docs/CONTEXT.md`. Brand: `docs/BRAND_PROMPT.md`. Other agen
    - Scene 2: bank → double-tap → ✅, then "Try a forged card" → ❌
    - Scene 3: landlord → ✅
    - End card
-3. Open `/passport`, `/portal`, `/developers`, `/setup`: there should be no console errors.
+3. Open `/passport`, `/chip`, `/portal`, `/developers`, `/setup`: there should be no console errors.
 
 ## Git
 Work on a branch and open a pull request. `main` auto-deploys to the live demo at https://4real-phi.vercel.app, so don't push to it directly.

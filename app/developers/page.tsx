@@ -41,11 +41,16 @@ const verifyOut = `{
   ]
 }`;
 
+import { Eyebrow, StatusTag } from "@/components/ui";
+
 export default function Developers() {
   return (
-    <main className="page stack" style={{ maxWidth: 900 }}>
-      <h1>Verify a foreign customer in 3 calls</h1>
-      <p className="muted" style={{ margin: 0 }}>Like Stripe for cards: you never touch passports or bank statements. You get signed yes/no answers already in your Japanese format.</p>
+    <main className="page narrow stack">
+      <div className="pagehead">
+        <Eyebrow>For developers</Eyebrow>
+        <h1>Verify a foreign customer in 3 calls</h1>
+        <p className="lede">You never touch passports or bank statements. You get signed yes/no answers, already in your Japanese format.</p>
+      </div>
 
       <div className="panel stack">
         <h2>1 · Ask for what you need</h2>
@@ -69,10 +74,10 @@ export default function Developers() {
       <div className="panel stack">
         <h2>Field statuses</h2>
         <table className="form"><tbody>
-          <tr><th><span className="pill ok">verified</span></th><td>Signed by a trusted issuer and unchanged.</td></tr>
-          <tr><th><span className="pill ai">ai-confirmed</span></th><td>Made on the device from a signed field (e.g. katakana from the Arabic name) and confirmed by the customer. The signed original is included.</td></tr>
-          <tr><th><span className="pill warn">self-declared</span></th><td>Typed by the customer, not verified.</td></tr>
-          <tr><th><span className="pill bad">failed / missing</span></th><td>Signature broken, expired, revoked, or not provided.</td></tr>
+          <tr><th><StatusTag s="verified" text="verified" /></th><td>Signed by a trusted issuer and unchanged.</td></tr>
+          <tr><th><StatusTag s="ai-confirmed" text="ai-confirmed" /></th><td>Made on the device from a signed field (e.g. katakana from the Arabic name) and confirmed by the customer. The signed original is included.</td></tr>
+          <tr><th><StatusTag s="self-declared" text="self-declared" /></th><td>Typed by the customer, not verified.</td></tr>
+          <tr><th><StatusTag s="failed" text="failed / missing" /></th><td>Signature broken, expired, revoked, or not provided.</td></tr>
         </tbody></table>
       </div>
 
